@@ -1,6 +1,7 @@
 import "server-only";
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { netlifyForms } from "./netlify-forms";
 import type { InquiryAdapter } from "./types";
 
 /** Posts the inquiry as JSON to a CRM, automation tool or your own endpoint. */
@@ -40,5 +41,7 @@ const notConfigured: InquiryAdapter = { name: "none", async deliver() { return {
 export function getInquiryAdapter(): InquiryAdapter {
   if (process.env.INQUIRY_WEBHOOK_URL) return webhook(process.env.INQUIRY_WEBHOOK_URL);
   if (process.env.NODE_ENV === "development") return development;
+  // Netlify sets both of these on the running server.
+  if (process.env.SITE_ID && process.env.URL) return netlifyForms(process.env.URL);
   return notConfigured;
 }

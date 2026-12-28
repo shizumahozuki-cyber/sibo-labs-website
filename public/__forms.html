@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Form definitions</title>
+  </head>
+  <body data-forms="sibo-form-definitions">
+    <!--
+      Netlify reads this file at deploy time to learn which forms and fields to accept.
+      Field names must match src/lib/inquiries/netlify-forms.ts. The visible forms are React components.
+    -->
+    <form name="project-inquiry" method="POST" data-netlify="true" hidden>
+      <input type="hidden" name="subject" />
+      <input type="text" name="name" />
+      <input type="text" name="business" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="industry" />
+      <input type="text" name="service" />
+      <input type="text" name="product" />
+      <input type="text" name="budget" />
+      <input type="text" name="contact-method" />
+      <textarea name="message"></textarea>
+      <input type="text" name="reference" />
+    </form>
+    <form name="partner-application" method="POST" data-netlify="true" hidden>
+      <input type="hidden" name="subject" />
+      <input type="text" name="name" />
+      <input type="text" name="business" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="role" />
+      <textarea name="message"></textarea>
+      <input type="text" name="reference" />
+    </form>
+  </body>
+</html>

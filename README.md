@@ -30,7 +30,7 @@ npm start
 
 ## Deploy
 
-**Netlify:** import the repository. `netlify.toml` holds the build settings, and the site uses its Netlify address until you set `NEXT_PUBLIC_SITE_URL`. Add the inquiry variables below, then deploy.
+**Netlify:** import the repository. `netlify.toml` holds the build settings, and the site uses its Netlify address until you set `NEXT_PUBLIC_SITE_URL`. Inquiries use Netlify Forms, see below.
 **Vercel:** import the repository, set `NEXT_PUBLIC_SITE_URL` to your domain, add the inquiry variables below, then deploy.
 **Any Node host:** run `npm ci`, `npm run build`, then `npm start` behind HTTPS.
 
@@ -39,9 +39,21 @@ Set the variables before building. `NEXT_PUBLIC_*` values are fixed at build tim
 | Variable | Needed | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Yes | Canonical links, sitemap, social previews |
-| `INQUIRY_WEBHOOK_URL` | Yes, to receive inquiries | Both forms post JSON here |
+| `INQUIRY_WEBHOOK_URL` | Optional on Netlify, otherwise needed to receive inquiries | Both forms post JSON here instead of Netlify Forms |
 | `INQUIRY_WEBHOOK_SECRET` | Optional | Sent as a bearer token |
 | `ASSISTANT_API_URL`, `ASSISTANT_API_KEY`, `NEXT_PUBLIC_ASSISTANT_LIVE` | Optional | See `docs/assistant-api.md` |
+
+### Inquiries on Netlify
+
+Both forms are saved in the Netlify project under **Forms**, with no key to manage.
+
+1. Turn on form detection under **Forms**, then deploy.
+2. Under **Forms > Submission notifications**, add an email notification for any form. Without it, inquiries are saved but nobody is emailed.
+
+Netlify filters spam, so check **Spam submissions** if something seems missing.
+To add or rename a field, change `public/__forms.html` and `src/lib/inquiries/netlify-forms.ts` together.
+
+### Inquiries elsewhere
 
 Without `INQUIRY_WEBHOOK_URL`, production tells visitors that their message was **not** sent.
 In development, entries go to `.data/inquiries.ndjson` and the form says nobody was notified.
