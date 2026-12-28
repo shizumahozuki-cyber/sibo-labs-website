@@ -113,6 +113,10 @@
 /* ---------- Page transitions ---------- */
 .site-header { view-transition-name: site-header; }
 .assistant-root { view-transition-name: assistant; }
+/* Netlify's free plan pins a badge to the bottom-right corner: sit above it, only while it is there. */
+body:has(#nl-badge-frame) .assistant-root { bottom: 4.5rem; }
+body:has(#nl-badge-frame) .chat-panel { height: min(36rem, calc(100dvh - 10.5rem)); }
+body:has(#nl-badge-frame) footer[data-theme] { padding-bottom: 3rem; }
 ::view-transition-group(site-header), ::view-transition-group(assistant) { z-index: 50; animation: none; }
 ::view-transition-old(site-header), ::view-transition-old(assistant) { display: none; }
 ::view-transition-new(site-header), ::view-transition-new(assistant) { animation: none; }

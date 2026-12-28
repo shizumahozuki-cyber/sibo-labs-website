@@ -20,8 +20,9 @@ const org = { "@context": "https://schema.org", "@type": "Organization", name: s
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={manrope.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: boot }} /></head>
       <body>
+        {/* First in the body, not in the head: hosts may inject text into the head, which breaks hydration there. */}
+        <script dangerouslySetInnerHTML={{ __html: boot }} />
         {children}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(org) }} />
       </body>
