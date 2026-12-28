@@ -43,3 +43,6 @@ next-env.d.ts
 .data/
 .impeccable/
 !.env.example
+
+# netlify
+.netlify
