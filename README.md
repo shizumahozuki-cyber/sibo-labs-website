@@ -30,6 +30,7 @@ npm start
 
 ## Deploy
 
+**Netlify:** import the repository. `netlify.toml` holds the build settings, and the site uses its Netlify address until you set `NEXT_PUBLIC_SITE_URL`. Add the inquiry variables below, then deploy.
 **Vercel:** import the repository, set `NEXT_PUBLIC_SITE_URL` to your domain, add the inquiry variables below, then deploy.
 **Any Node host:** run `npm ci`, `npm run build`, then `npm start` behind HTTPS.
 

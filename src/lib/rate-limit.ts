@@ -10,4 +10,5 @@ export function rateLimit(key: string, max: number, windowMs: number) {
   return true;
 }
 
-export const clientKey = (h: Headers) => h.get("x-forwarded-for")?.split(",")[0].trim() || h.get("x-real-ip") || "local";
+/** On Netlify the visitor address comes from its own header, which visitors cannot forge. */
+export const clientKey = (h: Headers) => (process.env.NETLIFY && h.get("x-nf-client-connection-ip")) || h.get("x-forwarded-for")?.split(",")[0].trim() || h.get("x-real-ip") || "local";

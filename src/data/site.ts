@@ -7,7 +7,8 @@
 export const site = {
   name: "Sibo Labs",
   tagline: "Build. Automate. Grow.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Your domain. Netlify provides its own address as URL during the build, used until you set one. */
+  url: process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || "http://localhost:3000",
   description:
     "Sibo Labs builds AI solutions, custom software, websites, automation and business systems that help companies run better and grow.",
   shortDescription:
