@@ -93,6 +93,11 @@ Text in a dashed outline on the site is a placeholder. It disappears once you fi
 - **Illustrations:** `public/objects` and `public/images`. Blender sources are in `tools/blender`.
 - **Social preview:** `public/images/social-preview.png`.
 
+## Security headers
+
+`next.config.ts` sets the browser protections for every page, and `netlify.toml` repeats them for `/showcases/*`.
+The content security policy only allows files from this domain. Before adding analytics, an embedded map, a video or a chat widget, add its host in both places, or the browser will block it.
+
 ## Client, partner and admin area
 
 `/app/client`, `/app/partner` and `/app/admin` are empty shells. `src/lib/auth/session.ts` returns no session, so all three redirect to `/login`.
