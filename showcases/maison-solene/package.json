@@ -1,0 +1,20 @@
+{
+  "name": "@showcases/maison-solene",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3103",
+    "build": "next build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant": "^6.0.1",
+    "@fontsource-variable/jost": "^6.0.0",
+    "@fontsource/italiana": "^6.0.0",
+    "@showcases/shared": "*",
+    "motion": "^15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

@@ -59,6 +59,18 @@ Without `INQUIRY_WEBHOOK_URL`, production tells visitors that their message was 
 In development, entries go to `.data/inquiries.ndjson` and the form says nobody was notified.
 The rate limit is kept in memory per server. Use a shared store if you run several instances.
 
+## Showcases
+
+`showcases/` holds six demonstration websites with their own setup, described in `showcases/README.md`.
+`npm run build` builds them, copies them to `public/showcases` and then builds the main site, so everything is one deploy at `/showcases/`.
+
+```bash
+npm run build:showcases
+```
+
+Run that once before `npm run dev` if you want the showcase links to work locally. `npm run build:site` skips the showcases.
+The brands are fictional: they are marked as demonstrations and kept out of search results. The credit in Vantor's footer has to stay (CC BY 4.0).
+
 ## Edit the content
 
 | What | File |

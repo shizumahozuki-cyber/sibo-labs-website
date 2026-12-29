@@ -1,0 +1,25 @@
+{
+  "name": "@showcases/vantor-automotive",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3106",
+    "build": "next build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource/michroma": "^6.0.1",
+    "@react-three/fiber": "^9.8.2",
+    "@showcases/shared": "*",
+    "gsap": "^3.15.1",
+    "motion": "^15.0.3",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.182.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.182.0"
+  }
+}

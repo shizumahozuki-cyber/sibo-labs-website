@@ -1,0 +1,70 @@
+@import "tailwindcss";
+@import "@showcases/shared/styles.css";
+
+/* Nexora: deep navy black, electric blue, cyan and violet light. Notched display face, mono for anything measured.
+   Layout idea: instrumentation. Every panel does something, and light is only used where something is live. */
+@theme {
+  --color-void: #04060f;
+  --color-deep: #080d1f;
+  --color-panel: #0c1430;
+  --color-line: #1d2a52;
+  --color-electric: #2a63f6;
+  --color-cyan: #4fe3ff;
+  --color-violet: #9a6bff;
+  --color-ice: #eaf1ff;
+  --color-fog: #a3b1d6;
+  --color-amber: #ffc46b;
+  --font-display: "Funnel Display Variable", "Trebuchet MS", system-ui, sans-serif;
+  --font-sans: "Funnel Sans Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+}
+:root { --demo-bg: #04060f; --demo-ink: #a3b1d6; --demo-line: #141d3b; color-scheme: dark; }
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--color-void); }
+  body { background: var(--color-void); color: var(--color-ice); font: 400 1.0625rem/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-electric); color: #fff; }
+  [id] { scroll-margin-top: 96px; }
+}
+@layer components {
+  .wrap { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 56px); }
+  .section { padding-block: clamp(80px, 11vw, 168px); }
+  .h-hero { font-size: clamp(2.8rem, min(6vw, 11svh), 5.9rem); line-height: 0.98; letter-spacing: -0.042em; }
+  .h-page { font-size: clamp(2.6rem, 6vw, 5.6rem); line-height: 1; letter-spacing: -0.04em; }
+  .h-sec { font-size: clamp(2.1rem, 4.2vw, 3.9rem); line-height: 1.04; letter-spacing: -0.036em; }
+  .h-card { font-size: clamp(1.3rem, 1.7vw, 1.55rem); line-height: 1.18; letter-spacing: -0.02em; }
+  .lead { font-size: clamp(1.1rem, 1.45vw, 1.28rem); line-height: 1.55; color: var(--color-fog); }
+  .mono { font-family: var(--font-mono); font-size: 0.875rem; letter-spacing: -0.01em; }
+
+  .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem; min-height: 52px; padding: 0 1.5rem; border-radius: 12px; background: var(--color-cyan); color: #04121d; font-weight: 600; transition: background-color 0.25s, box-shadow 0.35s; }
+  .btn:hover { background: #8bedff; box-shadow: 0 0 36px -6px rgb(79 227 255 / 0.6); }
+  .btn:disabled { opacity: 0.5; box-shadow: none; cursor: default; }
+  .btn-line { background: rgb(20 32 72 / 0.55); color: var(--color-ice); box-shadow: inset 0 0 0 1px #34488a; backdrop-filter: blur(10px); }
+  .btn-line:hover { background: rgb(36 54 118 / 0.7); box-shadow: inset 0 0 0 1px var(--color-cyan); }
+  .panel { border: 1px solid var(--color-line); border-radius: 22px; background: linear-gradient(180deg, #0c1431, #080d21); }
+  .glass { border: 1px solid rgb(120 150 255 / 0.2); background: rgb(10 16 40 / 0.62); backdrop-filter: blur(18px) saturate(1.3); }
+
+  .field { width: 100%; min-height: 52px; padding: 0.7rem 1rem; border: 1px solid #3a4d8f; border-radius: 12px; background: #070c1e; color: var(--color-ice); font-size: 1.0625rem; }
+  .field:focus { outline: 2px solid var(--color-cyan); outline-offset: 0; border-color: transparent; }
+  .field[aria-invalid="true"] { border-color: #ff8f8f; }
+  .label { display: block; margin-bottom: 0.45rem; font-weight: 500; }
+  .error { margin-top: 0.4rem; color: #ffa4a4; }
+
+  input[type="range"].dial { appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
+  .dial::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #fff var(--v, 50%), rgb(255 255 255 / 0.28) var(--v, 50%)); }
+  .dial::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #fff var(--v, 50%), rgb(255 255 255 / 0.28) var(--v, 50%)); }
+  .dial::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 9px; background: #04060f; border: 3px solid #fff; }
+  .dial::-moz-range-thumb { width: 22px; height: 22px; border-radius: 9px; background: #04060f; border: 3px solid #fff; }
+  .dial:focus-visible { outline: 3px solid #fff; outline-offset: 2px; border-radius: 10px; }
+}
+@keyframes enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.enter { animation: enter 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes dash-move { to { stroke-dashoffset: -28; } }
+.flow { stroke-dasharray: 4 10; animation: dash-move 0.9s linear infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.caret::after { content: ""; display: inline-block; width: 0.55em; height: 1.05em; margin-left: 2px; vertical-align: -0.18em; background: var(--color-cyan); animation: blink 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }

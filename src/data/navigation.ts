@@ -26,7 +26,7 @@ export const footerNav = [
   { title: "Solutions", links: services.map((s) => ({ label: s.name, href: `/solutions/${s.slug}` })) },
   { title: "Industries", links: industries.map((i) => ({ label: i.short, href: `/industries/${i.slug}` })) },
   { title: "Partners", links: [{ label: "Partner Network", href: "/partners" }, { label: "Become a partner", href: "/partners#apply" }, { label: "Partner login", href: "/login?type=partner" }] },
-  { title: "Company", links: [{ label: "Products", href: "/products" }, { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "Client login", href: "/login?type=client" }] },
+  { title: "Company", links: [{ label: "Products", href: "/products" }, { label: "Showcases", href: "/showcases/" }, { label: "About", href: "/about" }, { label: "Contact", href: "/contact" }, { label: "Client login", href: "/login?type=client" }] },
 ];
 
 export const legalNav = [

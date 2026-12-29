@@ -1,0 +1,121 @@
+@import "tailwindcss";
+@import "@showcases/shared/styles.css";
+
+/* Playform Studio: plaster white on ink, with violet, lime, pink, orange and blue used as whole rooms.
+   Layout idea: a table after a good session. Things are thrown down, and you can pick them up. */
+@theme {
+  --color-ink: #0c0a12;
+  --color-plaster: #f3f0ea;
+  --color-violet: #6d2bff;
+  --color-lime: #b9ff2c;
+  --color-pink: #ff5cab;
+  --color-orange: #ff5a1f;
+  --color-blue: #2f5bff;
+  --color-sun: #ffc81f;
+  --font-display: "Dela Gothic One", "Arial Black", Impact, sans-serif;
+  --font-brush: "Knewave", "Brush Script MT", cursive;
+  --font-sans: "Familjen Grotesk Variable", "Trebuchet MS", system-ui, sans-serif;
+  --ease-pop: cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+:root { --demo-bg: #0c0a12; --demo-ink: #f3f0ea; --demo-line: #2a2536; color-scheme: dark; }
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; background: var(--color-ink); }
+  body { background: var(--color-ink); color: var(--color-plaster); font: 500 1.125rem/1.5 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 0.98; letter-spacing: -0.025em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 4px solid var(--color-lime); outline-offset: 3px; }
+  ::selection { background: var(--color-lime); color: var(--color-ink); }
+}
+@layer components {
+  .wrap { width: 100%; padding-inline: clamp(18px, 4vw, 64px); }
+  .mega { font-size: clamp(3rem, 11.4vw, 13rem); line-height: 0.86; letter-spacing: -0.045em; }
+  .big { font-size: clamp(2.5rem, 7.4vw, 8rem); line-height: 0.92; letter-spacing: -0.04em; }
+  .mid { font-size: clamp(1.7rem, 3.4vw, 3.4rem); line-height: 1.02; }
+  .small-d { font-size: clamp(1.25rem, 1.8vw, 1.7rem); line-height: 1.1; }
+  .brush { font-family: var(--font-brush); letter-spacing: -0.01em; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; min-height: 54px; padding: 0 1.6rem; border-radius: 999px; background: var(--color-lime); color: var(--color-ink); font-weight: 700; font-size: 1.125rem; transition: transform 0.35s var(--ease-pop), background-color 0.2s; }
+  .btn:hover { transform: rotate(-3deg) scale(1.05); }
+  .btn:active { transform: scale(0.96); }
+  .btn-pink { background: var(--color-pink); }
+  .btn-white { background: var(--color-plaster); }
+  .btn-ink { background: var(--color-ink); color: var(--color-plaster); }
+}
+
+/* Room change: five coloured doors slide away */
+@keyframes door { from { transform: scaleY(1); } to { transform: scaleY(0); } }
+.door { animation: door 0.62s cubic-bezier(0.7, 0, 0.2, 1) both; transform-origin: top; }
+@keyframes doodle { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.doodle { stroke-dasharray: 1; animation: doodle 0.9s ease-in-out 0.9s both; }
+@keyframes slap { 0% { opacity: 0; transform: rotate(8deg) scale(1.5); } 60% { opacity: 1; transform: rotate(-9deg) scale(0.96); } 100% { opacity: 1; transform: rotate(-6deg) scale(1); } }
+.slap { animation: slap 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes slide-x { to { transform: translateX(-50%); } }
+.belt { animation: slide-x 34s linear infinite; }
+.belt:hover { animation-play-state: paused; }
+@keyframes bar { 0%, 100% { transform: scaleY(0.35); } 50% { transform: scaleY(1); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes fall { to { transform: translateY(100px); } }
+@keyframes sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes wriggle { to { stroke-dashoffset: -240; } }
+.art-still *, .art-still { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
+/* Brush letters are painted on from left to right */
+@keyframes ink-in { from { clip-path: inset(-20% 100% -30% -10%); } to { clip-path: inset(-20% -30% -30% -10%); } }
+.ink-in { animation: ink-in 0.34s cubic-bezier(0.3, 0.6, 0.3, 1) both; }
+@layer components {
+  .tag { position: relative; isolation: isolate; color: var(--color-plaster); }
+  .tag::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: var(--tag); transform: scale(0) rotate(0deg); transition: transform 0.32s var(--ease-pop); }
+  .tag:hover, .tag[aria-current="page"] { color: var(--color-ink); }
+  .tag:hover::before, .tag[aria-current="page"]::before { transform: scale(1) rotate(var(--r)); }
+  .wobble { display: inline-block; min-height: 30px; transition: transform 0.25s var(--ease-pop); }
+  .wobble:hover { transform: translateX(8px) rotate(-1.5deg); text-decoration: underline wavy 2px; text-underline-offset: 5px; }
+  .mark > * { transition: transform 0.45s var(--ease-pop); transform-box: fill-box; transform-origin: center; }
+  a:hover > span > .mark .mark-a { transform: scaleY(0.55) translateY(-18px); }
+  a:hover > span > .mark .mark-b { transform: rotate(90deg) translate(14px, 6px); }
+  a:hover > span > .mark .mark-c { transform: translate(24px, 26px) scale(1.4); }
+  .jump { transition: transform 0.4s var(--ease-pop), color 0.2s; }
+  .jump:hover { transform: translateY(-9%) rotate(-5deg); color: var(--c); }
+}
+@keyframes menu-in { from { transform: translateX(-100%); } }
+/* Philosophy words behave the way they read */
+.belief { color: var(--c); letter-spacing: inherit; font: inherit; line-height: inherit; }
+.belief .ch { transition: transform 0.5s var(--ease-pop), opacity 0.4s; }
+@keyframes hop { 0%, 100% { transform: translateY(0) scaleY(1); } 12% { transform: translateY(4%) scale(1.1, 0.8); } 45% { transform: translateY(-34%) scale(0.95, 1.08); } 85% { transform: translateY(3%) scale(1.08, 0.88); } }
+@keyframes boom { 0%, 100% { transform: scale(1); } 20% { transform: scale(1.14) rotate(-3deg); } 40% { transform: scale(1.02) rotate(2deg); } 60% { transform: scale(1.2) rotate(3deg); } }
+.belief.bouncy.is-on .ch { animation: hop 0.75s calc(var(--i) * 70ms) cubic-bezier(0.3, 0, 0.5, 1) 3; }
+.belief.loud.is-on .ch { animation: boom 0.42s calc(var(--i) * 30ms) steps(4) 4; }
+.belief.crooked.is-on .ch:nth-child(3n + 1) { transform: rotate(-16deg) translateY(4%); }
+.belief.crooked.is-on .ch:nth-child(3n + 2) { transform: rotate(12deg) translateY(-7%); }
+.belief.crooked.is-on .ch:nth-child(3n) { transform: rotate(-7deg) translateY(10%); }
+.belief.unfinished.is-on > span > span:last-child .ch:last-child { transform: translateY(48%) rotate(38deg); }
+.belief.unfinished.is-on > span > span:last-child .ch:nth-last-child(2) { opacity: 0.35; }
+/* Toys */
+.fat { appearance: none; height: 44px; background: transparent; cursor: grab; }
+.fat::-webkit-slider-runnable-track { height: 14px; border-radius: 9px; background: currentColor; }
+.fat::-moz-range-track { height: 14px; border-radius: 9px; background: currentColor; }
+.fat::-webkit-slider-thumb { appearance: none; width: 52px; height: 52px; margin-top: -19px; border-radius: 50%; border: 8px solid var(--color-ink); background: var(--thumb, var(--color-lime)); transition: transform 0.25s var(--ease-pop); }
+.fat::-moz-range-thumb { width: 38px; height: 38px; border-radius: 50%; border: 8px solid var(--color-ink); background: var(--thumb, var(--color-lime)); }
+.fat:active::-webkit-slider-thumb { transform: scale(1.15); }
+@keyframes part-in { from { transform: translateY(-60px) rotate(30deg) scale(0.4); opacity: 0; } }
+.part-in { transform-box: fill-box; transform-origin: center; transition: transform 0.5s var(--ease-pop); animation: part-in 0.4s var(--ease-pop) both; }
+.part:nth-child(3n) .part-in { animation-delay: 60ms; } .part:nth-child(5n) .part-in { animation-delay: 120ms; } .part:nth-child(7n) .part-in { animation-delay: 170ms; }
+.part:hover .part-in { transform: rotate(90deg) scale(0.86); }
+/* Work wall: the picture is cut into a new shape on hover */
+.wall-art { clip-path: inset(0 0 round 0); transition: clip-path 0.45s var(--ease-pop), transform 0.5s var(--ease-pop); }
+@media (hover: hover) { .wall-item:hover .wall-art { clip-path: var(--cut); transform: rotate(-3deg) scale(1.03); } }
+.tag[aria-pressed="true"] { color: var(--color-ink); }
+.tag[aria-pressed="true"]::before { transform: scale(1) rotate(var(--r)); }
+.made { transition: padding 0.35s var(--ease-pop), background-color 0.2s; }
+@media (hover: hover) { .made:hover { padding-left: 1.2rem; background: color-mix(in srgb, var(--c) 45%, transparent); } }
+.rule { transition: transform 0.45s var(--ease-pop), color 0.2s; }
+.rule:hover { transform: translateX(3%) rotate(-1.5deg); color: var(--c); }
+.face-head, .face-eyes, .face .ear, .face .mouth, .face .tongue { transition: transform 0.5s var(--ease-pop); transform-box: fill-box; transform-origin: 50% 90%; }
+.face .tongue { transform: scaleY(0); transform-origin: 50% 0; }
+.person:hover .face-head { transform: translateY(-9px) rotate(-5deg); }
+.person:hover .face-eyes { transform: translateY(-8px) scale(1.12); }
+.person:hover .mouth { transform: scale(1.25, 1.5); }
+.person:hover .ear { transform: rotate(-12deg); }
+.person:hover .tongue { transform: scaleY(1.3); }
+@media (min-width: 768px) { .step { --drop: 38px; } }
+.step:hover > span { border-radius: 50% !important; }

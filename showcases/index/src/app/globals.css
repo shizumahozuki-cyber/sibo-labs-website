@@ -1,0 +1,66 @@
+@import "tailwindcss";
+@import "@showcases/shared/styles.css";
+
+/* Sibo Labs, showing range. Navy ground, Manrope, green and blue only from Sibo itself.
+   Layout idea: a shelf of six doors. Behind each one the colours, type and manners change completely. */
+@theme {
+  --color-navy: #081321;
+  --color-navy-2: #101e32;
+  --color-navy-3: #17304f;
+  --color-blue: #2878e5;
+  --color-electric: #42a5ff;
+  --color-growth: #79e65a;
+  --color-mist: #f3f6fa;
+  --color-haze: #a9bad2;
+  --font-sans: "Manrope Variable", "Segoe UI", system-ui, sans-serif;
+  --font-atelier: "Newsreader Variable", Georgia, serif;
+  --font-nexora: "Funnel Display Variable", sans-serif;
+  --font-solene: "Italiana", Didot, serif;
+  --font-playform: "Dela Gothic One", "Arial Black", sans-serif;
+  --font-novacare: "Figtree Variable", sans-serif;
+  --font-vantor: "Archivo Variable", sans-serif;
+}
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 24px; background: var(--color-navy); -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-navy); color: #fff; font: 500 1.0625rem/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-growth); outline-offset: 4px; }
+  ::selection { background: var(--color-growth); color: var(--color-navy); }
+}
+@layer components {
+  .wrap { width: 100%; max-width: 1560px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 64px); }
+  .btn { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 0.6rem; padding: 0 1.6rem; border-radius: 34px 8px; background: var(--color-growth); color: var(--color-navy); font-weight: 700; transition: border-radius 0.35s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s; }
+  .btn:hover { border-radius: 8px 34px; background: #92f075; }
+  .back { display: inline-flex; min-height: 44px; align-items: center; gap: 0.6rem; color: var(--color-haze); transition: color 0.2s; }
+  .back:hover { color: #fff; }
+  .back svg { transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1); }
+  .back:hover svg { transform: translateX(-4px); }
+}
+
+/* Doors: six slices of the real sites. The one you point at opens. */
+.door { flex: 1 1 44%; min-width: 0; transition: flex-grow 0.7s cubic-bezier(0.23, 1, 0.32, 1); }
+@media (min-width: 900px) { .door { flex: 1 1 0; } }
+.door img { transition: transform 0.9s cubic-bezier(0.23, 1, 0.32, 1), filter 0.5s; transform: scale(1.04); }
+@media (hover: hover) and (min-width: 900px) {
+  .doors:hover .door:not(:hover) img { filter: brightness(0.62); }
+  .door:hover, .door:focus-visible { flex-grow: 5.2; }
+  .door:hover img, .door:focus-visible img { transform: scale(1); }
+}
+/* Pages scroll past inside a card while you hover it */
+.peek img { height: 100%; width: 100%; object-fit: cover; object-position: 50% 0; transition: object-position 1.4s cubic-bezier(0.23, 1, 0.32, 1); }
+@media (hover: hover) { .site:hover .peek img, .site:focus-visible .peek img { object-position: 50% 100%; transition: object-position 13s linear; } }
+.open { display: inline-flex; align-items: center; gap: 0.65rem; min-height: 48px; }
+.open svg { transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1); }
+.site:hover .open svg { transform: translateX(7px); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } }
+.rise { animation: rise 0.8s cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes unfold { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+.unfold { animation: unfold 1s cubic-bezier(0.7, 0, 0.15, 1) both; }
+.axis { appearance: none; width: 100%; height: 40px; background: transparent; cursor: ew-resize; }
+.axis::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: currentColor; opacity: 0.9; }
+.axis::-moz-range-track { height: 3px; border-radius: 3px; background: currentColor; }
+.axis::-webkit-slider-thumb { appearance: none; width: 28px; height: 28px; margin-top: -12.5px; border-radius: 14px 4px; background: var(--color-growth); border: 3px solid var(--color-navy); }
+.axis::-moz-range-thumb { width: 24px; height: 24px; border-radius: 14px 4px; background: var(--color-growth); border: 3px solid var(--color-navy); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }

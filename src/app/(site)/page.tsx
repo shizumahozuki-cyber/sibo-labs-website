@@ -11,6 +11,7 @@ import { Process } from "@/components/sections/process";
 import { ProductShowcase } from "@/components/sections/product-showcase";
 import { IndustryRail } from "@/components/sections/industry-rail";
 import { PartnerNetwork } from "@/components/sections/partner-network";
+import { ShowcaseGrid } from "@/components/sections/showcase-grid";
 import { FinalCta } from "@/components/sections/final-cta";
 import { AboutArt } from "@/components/sections/about-art";
 import { PauseOffscreen } from "@/components/animations/pause-offscreen";
@@ -46,6 +47,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <section id="showcases" data-theme="light" className="section-y pb-0"><ShowcaseGrid /></section>
 
       <section data-theme="light" className="section-y"><Process /></section>
 

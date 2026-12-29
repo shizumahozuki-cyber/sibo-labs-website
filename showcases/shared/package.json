@@ -1,0 +1,11 @@
+{
+  "name": "@showcases/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./styles.css": "./src/styles.css",
+    "./*": ["./src/*.tsx", "./src/*.ts"]
+  },
+  "peerDependencies": { "next": "16.5.3", "react": "19.3.1" }
+}

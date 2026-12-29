@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@import "@showcases/shared/styles.css";
+
+/* The 3D scenes frame the car by the shape of the window, so the words beside it follow the same rule: an upright tablet gets the phone layout. */
+@custom-variant wide { @media (min-width: 48rem) and (min-aspect-ratio: 1/1) { @slot; } }
+@custom-variant upright { @media (max-width: 47.99rem), (max-aspect-ratio: 999/1000) { @slot; } }
+
+/* Vantor Automotive: black, graphite, silver, one cold light and the red of a tail lamp.
+   Layout idea: a film. The picture fills the frame, words sit low and to the side like captions, numbers behave like instruments. */
+@theme {
+  --color-black: #000;
+  --color-coal: #07080a;
+  --color-graphite: #101317;
+  --color-slate: #1e2329;
+  --color-steel: #8b96a3;
+  --color-silver: #ccd2d9;
+  --color-white: #f3f5f7;
+  --color-ice: #a5d8ff;
+  --color-ember: #ff4427;
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mark: "Michroma", "Archivo Variable", sans-serif;
+}
+:root { --demo-bg: #000; --demo-ink: #aab3bd; --demo-line: #16191d; color-scheme: dark; }
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; background: #000; }
+  body { background: #000; color: var(--color-silver); font: 400 1.0625rem/1.6 var(--font-sans); font-stretch: 100%; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { color: var(--color-white); font-weight: 300; font-stretch: 125%; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-ice); outline-offset: 4px; }
+  ::selection { background: var(--color-ice); color: #000; }
+}
+@layer components {
+  .wrap { width: 100%; max-width: max(1720px, 90vw); margin-inline: auto; padding-inline: clamp(20px, 4.2vw, 72px); }
+  .t-hero { font-size: clamp(3rem, 8.1vw, 9rem); line-height: 0.95; letter-spacing: -0.05em; }
+  .t-page { font-size: clamp(2.1rem, 1.05rem + 5.4vw, 7rem); line-height: 0.97; letter-spacing: -0.045em; }
+  .t-big { font-size: clamp(2.1rem, 4.6vw, 5rem); }
+  .t-mid { font-size: clamp(1.5rem, 2.3vw, 2.4rem); line-height: 1.12; letter-spacing: -0.025em; }
+  .t-lead { font-size: clamp(1.1rem, 1.35vw, 1.4rem); line-height: 1.5; color: var(--color-silver); }
+  .num { font-stretch: 118%; font-weight: 250; font-variant-numeric: tabular-nums; letter-spacing: -0.05em; color: var(--color-white); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; min-height: 52px; padding: 0 1.7rem; border-radius: 3px; background: var(--color-silver); color: #050607; font-weight: 560; font-stretch: 110%; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+  .btn:hover { background: #fff; }
+  .btn-line { background: rgb(0 0 0 / 0.35); color: var(--color-white); border: 1px solid rgb(255 255 255 / 0.3); }
+  .btn-line:hover { background: var(--color-white); color: #000; border-color: var(--color-white); }
+  .btn:disabled { opacity: 0.55; cursor: progress; }
+  .link { display: inline-flex; min-height: 44px; align-items: center; gap: 0.6rem; color: var(--color-white); border-bottom: 1px solid rgb(255 255 255 / 0.35); transition: border-color 0.25s, gap 0.25s; }
+  .link:hover { border-color: #fff; gap: 1rem; }
+  .field { width: 100%; min-height: 54px; background: transparent; border: 0; border-bottom: 1px solid #4a535d; color: var(--color-white); font-size: 1.15rem; padding: 0.4rem 0; transition: border-color 0.2s; }
+  .field:focus { outline: none; border-color: var(--color-ice); box-shadow: 0 1px 0 var(--color-ice); }
+  .field[aria-invalid="true"] { border-color: var(--color-ember); }
+  .field option { background: #101317; }
+  .error { margin-top: 0.45rem; color: #ff8a75; font-size: 1rem; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } }
+.rise { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes fade { from { opacity: 0; } }
+.fade { animation: fade 0.8s ease both; }
+/* Page change: the frame opens like a shutter */
+@keyframes shutter { from { clip-path: inset(48% 0 48% 0); } to { clip-path: inset(0 0 0 0); } }
+.shutter { animation: shutter 0.85s cubic-bezier(0.7, 0, 0.15, 1) both; }
+.dial { appearance: none; height: 40px; width: 100%; background: transparent; cursor: ew-resize; }
+.dial::-webkit-slider-runnable-track { height: 1px; background: linear-gradient(90deg, #fff var(--v, 50%), #4a535d var(--v, 50%)); }
+.dial::-moz-range-track { height: 1px; background: linear-gradient(90deg, #fff var(--v, 50%), #4a535d var(--v, 50%)); }
+.dial::-webkit-slider-thumb { appearance: none; width: 4px; height: 28px; margin-top: -14px; background: var(--color-ice); box-shadow: 0 0 0 10px transparent; }
+.dial::-moz-range-thumb { width: 4px; height: 28px; border: 0; border-radius: 0; background: var(--color-ice); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; } }
+@keyframes drip { 0% { transform: translateY(-110%); } 60%, 100% { transform: translateY(240%); } }
+.drip { animation: drip 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite; }
+@keyframes slow-zoom { from { transform: scale(1); } to { transform: scale(1.09); } }
+.slow-zoom { animation: slow-zoom 24s ease-in-out infinite alternate; }
+@keyframes stroke-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.stroke-in { stroke-dasharray: 1; animation: stroke-in 2.4s cubic-bezier(0.5, 0, 0.2, 1) 0.3s both; }
+.paint { background: radial-gradient(120% 70% at 30% 18%, color-mix(in srgb, var(--b) 92%, #fff), color-mix(in srgb, var(--b) 45%, var(--a)) 34%, var(--a) 74%); background-size: 170% 170%; transition: background-position 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.paint:hover { background-position: 60% 40%; }
+/* Drawings shrink on a phone, their labels must not */
+@media (max-width: 767px) {
+  svg .tick-x { font-size: 34px; transform: translateY(12px); }
+  svg .tick-x:nth-of-type(even) { display: none; }
+  svg .tick-y { font-size: 34px; text-anchor: end; transform: translate(-16px, -14px); }
+}

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "../../showcases";
+@source not "../../public/showcases";
 
 @theme {
   --color-navy: #081321;

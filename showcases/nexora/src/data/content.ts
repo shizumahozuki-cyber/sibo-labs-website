@@ -1,0 +1,24 @@
+export const floors = [
+  { id: "record", y: -2, name: "Record", short: "Every step is written down", text: "Inputs, sources, decisions and approvals are stored as a readable trail. You can open any result and see how it came about." },
+  { id: "act", y: -1, name: "Act", short: "Work happens in your tools", text: "Agents update the systems you already use, inside limits you set. Anything that cannot be undone waits for a person." },
+  { id: "reason", y: 0, name: "Reason", short: "Options are weighed, not guessed", text: "Models propose, rules check. When confidence is low the task goes to someone, with the open question already written out." },
+  { id: "remember", y: 1, name: "Remember", short: "Context stays with the task", text: "Policies, past cases and preferences are kept per team and per customer, and can be edited or erased like any record." },
+  { id: "sense", y: 2, name: "Sense", short: "Mail, files, calls and sensors come in", text: "Anything a colleague would read, listen to or look at becomes structured input, with its source attached." },
+] as const;
+
+export type Solution = { id: string; name: string; line: string; text: string; does: string[]; glyph: string };
+/** Glyphs are drawn on a 7 x 7 dot matrix, one row per group. */
+export const solutions: Solution[] = [
+  { id: "documents", name: "Document intake", line: "Invoices, claims and forms read, checked and filed.", text: "Paper and PDFs arrive in every shape. Nexora finds the fields that matter, compares them with your records and only asks when something disagrees.", does: ["Reads scans, photos and handwriting", "Matches orders, contracts and claims", "Flags differences with the reason"], glyph: "1111100 1000110 1011111 1000001 1011101 1000001 1111111" },
+  { id: "customers", name: "Customer operations", line: "Answers that know the order, the policy and the person.", text: "The agent looks up what a good colleague would look up, drafts a reply in your tone and hands over whenever a customer asks for a human.", does: ["Works across mail, chat and phone notes", "Drafts first, sends when allowed", "Hands over with a full summary"], glyph: "0111110 1000001 1010101 1000001 0111110 0011000 0010000" },
+  { id: "logistics", name: "Planning and logistics", line: "Routes, rosters and stock replanned when the day changes.", text: "Plans are recalculated as orders, traffic and people change. Planners see what moved and why, and can pin anything that must stay.", does: ["Replans in seconds", "Respects shifts, skills and vehicles", "Explains each change"], glyph: "1100000 1110000 0011100 0000100 0011100 0110011 0000011" },
+  { id: "finance", name: "Finance back office", line: "Month end that starts on the first, not the thirtieth.", text: "Reconciliation, accruals and supplier questions run in the background all month, so closing is a review and not a rescue.", does: ["Matches payments continuously", "Prepares journal entries for approval", "Keeps an audit trail by default"], glyph: "0000001 0000011 0001011 0101011 0101011 0101011 1111111" },
+  { id: "knowledge", name: "Knowledge search", line: "Ask in plain language, get the paragraph and its source.", text: "Search across manuals, contracts and past projects with access rights kept intact. Every answer links to where it came from.", does: ["Honours existing permissions", "Cites the exact passage", "Says when it does not know"], glyph: "0111000 1000100 1000100 1000100 0111100 0000110 0000011" },
+  { id: "custom", name: "Custom agents", line: "The odd, valuable job only your company has.", text: "We build with the people who do the job today, start with a narrow version, and widen it once the numbers say it earned that.", does: ["Workshop to pilot in weeks", "Your data, your cloud or ours", "Handover and training included"], glyph: "0011100 0111110 1101011 1111111 1011101 1000001 0110110" },
+];
+
+export const products = [
+  { id: "relay", name: "Relay", line: "Build and run agents on one canvas.", text: "Lay out the steps, choose what needs approval, and watch real tasks move through. Change a step and replay yesterday's work to see what would have happened.", points: ["Visual editor with version history", "Approval steps by amount, risk or person", "Replay on past tasks before going live"] },
+  { id: "lens", name: "Lens", line: "Turn any document into checked data.", text: "Lens reads the page, points to where each value was found and tells you how sure it is. Below your threshold, a person confirms with one key.", points: ["Every value links to its place on the page", "Confidence you can set per field", "Learns from corrections, per team"] },
+  { id: "grid", name: "Grid", line: "See every agent at work, live.", text: "One view for load, cost, errors and queues. Pause a single agent, a team or everything, with a key that always works.", points: ["Live map of running tasks", "Spending limits per team", "One switch to stop it all"] },
+] as const;

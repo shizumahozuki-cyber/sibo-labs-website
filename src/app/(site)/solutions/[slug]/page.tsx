@@ -8,6 +8,7 @@ import { site } from "@/data/site";
 import { pageMeta } from "@/lib/metadata";
 import { PageHero } from "@/components/hero/page-hero";
 import { FlowDiagram } from "@/components/sections/flow-diagram";
+import { ShowcaseGrid } from "@/components/sections/showcase-grid";
 import { FinalCta } from "@/components/sections/final-cta";
 import { BrandObject } from "@/components/ui/brand-object";
 import { ButtonLink } from "@/components/ui/button";
@@ -50,7 +51,9 @@ export default async function ServicePage({ params }: PageProps<"/solutions/[slu
         </div>
       </section>
 
-      <section className="bg-mist px-3 md:px-5">
+      {s.slug === "websites" && <section id="showcases" data-theme="light" className="section-y"><ShowcaseGrid /></section>}
+
+      <section className={s.slug === "websites" ? "bg-[linear-gradient(white_50%,var(--color-mist)_50%)] px-3 md:px-5" : "bg-mist px-3 md:px-5"}>
         <div data-theme="dark" className="slab night text-white">
           <div className="wrap py-18 md:py-24"><h2 data-reveal className="display-2 max-w-[18ch]">{s.flow.title}</h2><p className="mt-5 text-haze">An example, not a client project. Yours is mapped during discovery.</p><div className="mt-14"><FlowDiagram steps={s.flow.steps} /></div></div>
         </div>

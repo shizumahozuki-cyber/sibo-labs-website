@@ -1,0 +1,59 @@
+{
+  "name": "sibo-labs-showcases",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Six demonstration websites and the index that links them. See README.md.",
+  "scripts": {
+    "dev": "node tools/dev.mjs",
+    "dev:index": "npm -w ./index run dev",
+    "dev:atelier-form": "npm -w ./atelier-form run dev",
+    "dev:nexora": "npm -w ./nexora run dev",
+    "dev:maison-solene": "npm -w ./maison-solene run dev",
+    "dev:playform-studio": "npm -w ./playform-studio run dev",
+    "dev:novacare-dental": "npm -w ./novacare-dental run dev",
+    "dev:vantor-automotive": "npm -w ./vantor-automotive run dev",
+    "build": "node tools/build.mjs",
+    "build:index": "npm -w ./index run build",
+    "build:atelier-form": "npm -w ./atelier-form run build",
+    "build:nexora": "npm -w ./nexora run build",
+    "build:maison-solene": "npm -w ./maison-solene run build",
+    "build:playform-studio": "npm -w ./playform-studio run build",
+    "build:novacare-dental": "npm -w ./novacare-dental run build",
+    "build:vantor-automotive": "npm -w ./vantor-automotive run build",
+    "serve": "node tools/serve.mjs",
+    "check": "node tools/check.mjs",
+    "preview": "node preview/build.mjs",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "workspaces": [
+    "shared",
+    "index",
+    "atelier-form",
+    "nexora",
+    "maison-solene",
+    "playform-studio",
+    "novacare-dental",
+    "vantor-automotive"
+  ],
+  "engines": {
+    "node": ">=20.9"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  },
+  "overrides": {
+    "three": "0.182.0",
+    "@types/three": "0.182.0"
+  }
+}

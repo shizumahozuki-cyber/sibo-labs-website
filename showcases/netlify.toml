@@ -1,0 +1,19 @@
+# Settings for a separate Netlify site with base directory "showcases".
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # The collection has its own address here. Remove this line to serve it under /showcases instead.
+  SHOWCASES_BASE = ""
+
+[[headers]]
+  for = "/*/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*/models/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node tools/showcases.mjs && next build",
+    "build:site": "next build",
+    "build:showcases": "node tools/showcases.mjs",
     "start": "next start",
     "lint": "eslint"
   },

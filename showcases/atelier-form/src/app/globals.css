@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "@showcases/shared/styles.css";
+
+/* Atelier Form: paper white, travertine and charcoal. One light serif, one quiet sans.
+   Layout idea: a printed monograph. Twelve columns, plates set off-centre, drawings beside photographs. */
+@theme {
+  --color-paper: #ffffff;
+  --color-bone: #f3efe7;
+  --color-travertine: #e2d9ca;
+  --color-clay: #8a7156;
+  --color-ink: #23211e;
+  --color-stone: #6b645b;
+  --font-serif: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Instrument Sans Variable", "Helvetica Neue", Arial, sans-serif;
+  --ease-slow: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --breakpoint-xs: 30rem;
+}
+
+:root { --demo-bg: #23211e; --demo-ink: #e2d9ca; color-scheme: light; }
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-paper); color: var(--color-ink); font: 400 1.0625rem/1.6 var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 300; letter-spacing: -0.022em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a, button { -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-clay); outline-offset: 4px; }
+  ::selection { background: var(--color-travertine); }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: max(1560px, 92vw); margin-inline: auto; padding-inline: clamp(20px, 4.4vw, 72px); }
+  .grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); }
+  .t-hero { font-size: clamp(2.9rem, min(6.1vw, 12svh), 6.25rem); line-height: 0.98; }
+  .t-page { font-size: clamp(2.7rem, 7vw, 7rem); line-height: 0.98; }
+  .t-xl { font-size: clamp(2.1rem, 4vw, 3.9rem); line-height: 1.06; }
+  .t-lg { font-size: clamp(1.55rem, 2.5vw, 2.35rem); line-height: 1.22; letter-spacing: -0.015em; }
+  .t-md { font-size: clamp(1.3rem, 1.7vw, 1.6rem); line-height: 1.25; letter-spacing: -0.012em; }
+  .t-note { font-size: 0.9375rem; line-height: 1.5; color: var(--color-stone); }
+
+  .btn { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 48px; padding: 0 1.5rem; border-radius: 999px; background: var(--color-ink); color: #fff; font-weight: 500; font-size: 0.9875rem; transition: background-color 0.4s; }
+  .btn svg { transition: transform 0.5s var(--ease-slow); }
+  .btn:hover { background: #3d3831; }
+  .btn:hover svg { transform: translateX(4px); }
+  .btn-line { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-ink); }
+  .btn-line:hover { background: var(--color-ink); color: #fff; }
+
+  .rule-link { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; transition: background-size 0.6s var(--ease-slow); }
+  .rule-link:hover { background-size: 0 1px; background-position: 100% 100%; }
+
+  /* Plate: photograph that turns into its own line drawing on hover */
+  .plate { position: relative; overflow: hidden; background: var(--color-bone); }
+  .plate > img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.8s var(--ease-slow), opacity 0.9s; }
+  .plate > .plate-drawing { position: absolute; inset: 0; opacity: 0; }
+  @media (hover: hover) {
+    .group:hover .plate > img { transform: scale(1.025); }
+    .group:hover .plate > .plate-drawing { opacity: 1; }
+  }
+
+  .field { width: 100%; min-height: 52px; padding: 0.7rem 0; background: transparent; border: 0; border-bottom: 1px solid #a89f92; border-radius: 0; font-size: 1.0625rem; color: var(--color-ink); transition: border-color 0.3s; }
+  .field:focus { outline: none; border-bottom-color: var(--color-ink); box-shadow: 0 1px 0 var(--color-ink); }
+  .field[aria-invalid="true"] { border-color: #a33a22; box-shadow: 0 1px 0 #a33a22; }
+  .label { display: block; font-size: 0.9375rem; color: var(--color-stone); }
+  .error { margin-top: 0.4rem; font-size: 0.9375rem; color: #98341d; }
+}
+
+/* Reveal: a slow uncovering, only when script is running and motion is welcome */
+.uncover[data-state="wait"] { clip-path: inset(0 0 100% 0); }
+.uncover { clip-path: inset(0); transition: clip-path 1.5s var(--ease-slow); }
+.rise[data-state="wait"] { opacity: 0; transform: translateY(18px); }
+.rise { transition: opacity 1s ease, transform 1.2s var(--ease-slow); }
+
+@keyframes settle { from { opacity: 0; } to { opacity: 1; } }
+.settle { animation: settle 0.7s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* Netlify's free plan pins a badge to the bottom-right corner: lift the hero switch above it while it is there. */
+@media (width >= 64rem) { body:has(#nl-badge-frame) h1 ~ * [aria-label="View as"], body:has(#nl-badge-frame) section:has(h1) [aria-label="View as"] { bottom: 5rem; } }
