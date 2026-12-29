@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import { mainNav, type NavItem } from "@/data/navigation";
+import { SiteLink } from "@/components/ui/site-link";
 import { Logo } from "@/components/ui/logo";
 import { cn } from "@/lib/utils";
 import { MobileMenu } from "./mobile-menu";
@@ -55,7 +56,7 @@ function Dropdown({ item, open, setOpen, active, dark }: { item: NavItem; open: 
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(null); }}
     >
       <div className="flex items-center">
-        <NavLink item={item} active={active} className="pr-1" />
+        <NavLink item={item} active={active} className="pr-0.5 xl:pr-1" />
         <button ref={btn} type="button" aria-expanded={open} aria-controls={id} aria-label={`${item.label} menu`} onClick={() => setOpen(open ? null : item.label)} className="grid h-11 w-6 place-items-center">
           <ChevronDown size={15} aria-hidden className={cn("transition-transform duration-200 ease-out", open && "rotate-180")} />
         </button>
@@ -64,13 +65,13 @@ function Dropdown({ item, open, setOpen, active, dark }: { item: NavItem; open: 
         <ul className={cn("grid gap-1 rounded-3xl border p-3 shadow-2xl", wide && "grid-cols-2", dark ? "border-white/10 bg-navy-2 text-white shadow-black/40" : "border-ink/10 bg-white text-ink shadow-ink/15")}>
           {item.children!.map((c) => (
             <li key={c.href}>
-              <Link href={c.href} onClick={() => setOpen(null)} className={cn("flex h-full items-start gap-3 rounded-2xl p-3 transition-colors duration-150", dark ? "hover:bg-white/7" : "hover:bg-mist")}>
+              <SiteLink href={c.href} onClick={() => setOpen(null)} className={cn("flex h-full items-start gap-3 rounded-2xl p-3 transition-colors duration-150", dark ? "hover:bg-white/7" : "hover:bg-mist")}>
                 {c.object && <Image src={`/objects/${c.object}.webp`} alt="" width={96} height={96} sizes="48px" className="-my-1 h-12 w-12 shrink-0 object-contain" />}
                 <span className="grid gap-1">
                   <span className="text-[0.9375rem] leading-tight font-bold">{c.label}</span>
                   {c.note && <span className={cn("text-[0.8125rem] leading-snug", dark ? "text-haze" : "text-body")}>{c.note}</span>}
                 </span>
-              </Link>
+              </SiteLink>
             </li>
           ))}
         </ul>
@@ -81,10 +82,10 @@ function Dropdown({ item, open, setOpen, active, dark }: { item: NavItem; open: 
 
 function NavLink({ item, active, className }: { item: NavItem; active: boolean; className?: string }) {
   return (
-    <Link href={item.href} aria-current={active ? "page" : undefined} className={cn("relative flex h-11 items-center px-3 text-[0.9375rem] font-semibold whitespace-nowrap", className)}>
+    <SiteLink href={item.href} aria-current={active ? "page" : undefined} className={cn("relative flex h-11 items-center px-1.5 text-sm font-semibold whitespace-nowrap xl:px-3 xl:text-[0.9375rem]", className)}>
       {item.label}
-      <span aria-hidden className={cn("absolute inset-x-3 bottom-1.5 h-0.5 origin-left rounded-full bg-growth transition-transform duration-300 ease-out", active ? "scale-x-100" : "scale-x-0")} />
-    </Link>
+      <span aria-hidden className={cn("absolute inset-x-1.5 bottom-1.5 xl:inset-x-3 h-0.5 origin-left rounded-full bg-growth transition-transform duration-300 ease-out", active ? "scale-x-100" : "scale-x-0")} />
+    </SiteLink>
   );
 }
 
@@ -113,7 +114,7 @@ export function Header() {
             <ul className="flex items-center">
               {mainNav.map((i) => i.children
                 ? <Dropdown key={i.label} item={i} open={open === i.label} setOpen={setOpen} active={isActive(i)} dark={dark} />
-                : <li key={i.label}><NavLink item={i} active={isActive(i)} /></li>)}
+                : <li key={i.label} className={cn(i.href === "/" && "hidden xl:block")}><NavLink item={i} active={isActive(i)} /></li>)}
             </ul>
           </nav>
           <div className="flex items-center gap-2">

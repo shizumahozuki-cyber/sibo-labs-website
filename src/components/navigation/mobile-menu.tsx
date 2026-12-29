@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ArrowRight, ChevronDown, X } from "lucide-react";
 import { mainNav } from "@/data/navigation";
+import { SiteLink } from "@/components/ui/site-link";
 import { Logo } from "@/components/ui/logo";
 
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -31,8 +32,8 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                       {i.label}<ChevronDown aria-hidden className="transition-transform duration-200 group-open/d:rotate-180" />
                     </summary>
                     <ul className="grid gap-1 pb-5">
-                      <li><Link href={i.href} onClick={onClose} className="flex min-h-11 items-center gap-2 font-semibold text-growth">All {i.label.toLowerCase()} <ArrowRight size={16} aria-hidden /></Link></li>
-                      {i.children.map((c) => <li key={c.href}><Link href={c.href} onClick={onClose} className="flex min-h-11 items-center text-haze">{c.label}</Link></li>)}
+                      <li><SiteLink href={i.href} onClick={onClose} className="flex min-h-11 items-center gap-2 font-semibold text-growth">All {i.label.toLowerCase()} <ArrowRight size={16} aria-hidden /></SiteLink></li>
+                      {i.children.map((c) => <li key={c.href}><SiteLink href={c.href} onClick={onClose} className="flex min-h-11 items-center text-haze">{c.label}</SiteLink></li>)}
                     </ul>
                   </details>
                 ) : <Link href={i.href} onClick={onClose} className="flex min-h-16 items-center text-2xl font-bold tracking-tight">{i.label}</Link>}

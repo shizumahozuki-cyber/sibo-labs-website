@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SiteLink } from "@/components/ui/site-link";
 import { footerNav, legalNav } from "@/data/navigation";
 import { site } from "@/data/site";
 import { emblemPaths, Logo } from "@/components/ui/logo";
@@ -39,11 +40,7 @@ export function Footer() {
             <div key={g.title}>
               <h2 className="text-base font-bold tracking-normal">{g.title}</h2>
               <ul className="mt-3">
-                {g.links.map((l) => {
-                  // The showcases are separate websites, so they need a full page load.
-                  const Tag = l.href.startsWith("/showcases") ? "a" : Link;
-                  return <li key={l.label}><Tag href={l.href} className="flex min-h-10 items-center py-1 text-[0.9375rem] leading-snug text-haze transition-colors hover:text-white">{l.label}</Tag></li>;
-                })}
+                {g.links.map((l) => <li key={l.label}><SiteLink href={l.href} className="flex min-h-10 items-center py-1 text-[0.9375rem] leading-snug text-haze transition-colors hover:text-white">{l.label}</SiteLink></li>)}
               </ul>
             </div>
           ))}

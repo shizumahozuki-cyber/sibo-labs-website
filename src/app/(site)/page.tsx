@@ -48,7 +48,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="showcases" data-theme="light" className="section-y pb-0"><ShowcaseGrid /></section>
+      <section id="showcases" data-section="showcases" data-theme="light" className="section-y pb-0"><ShowcaseGrid /></section>
 
       <section data-theme="light" className="section-y"><Process /></section>
 
