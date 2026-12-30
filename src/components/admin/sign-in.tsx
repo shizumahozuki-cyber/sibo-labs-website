@@ -1,11 +1,11 @@
 "use client";
-import { acceptInvite, getSettings, getUser, handleAuthCallback, login, logout, oauthLogin, refreshSession, requestPasswordRecovery, updateUser } from "@netlify/identity";
+import { acceptInvite, getSettings, getUser, handleAuthCallback, login, logout, oauthLogin, refreshSession, requestPasswordRecovery, signup, updateUser } from "@netlify/identity";
 import { AlertCircle, LoaderCircle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { openPage } from "@/lib/open-page";
 import { useEffect, useId, useRef, useState } from "react";
 
-type View = "loading" | "sign-in" | "forgot" | "sent" | "invite" | "reset" | "denied";
+type View = "loading" | "sign-in" | "forgot" | "sent" | "create" | "created" | "invite" | "confirmed" | "reset" | "denied";
 const home = "/app/admin", shortest = 12;
 const open = () => openPage(home);
 
@@ -29,6 +29,8 @@ export function AdminSignIn() {
   const [view, setView] = useState<View>("loading");
   const [token, setToken] = useState("");
   const [google, setGoogle] = useState(false);
+  /** Accounts can be created here: registration is open, and new addresses have to be confirmed by email. */
+  const [signups, setSignups] = useState(false);
   /** Netlify Identity has not been enabled for this project yet. */
   const [off, setOff] = useState(false);
   const [error, setError] = useState("");
@@ -39,7 +41,7 @@ export function AdminSignIn() {
     if (started.current) return;
     started.current = true;
     (async () => {
-      getSettings().then((s) => setGoogle(Boolean(s.providers?.google))).catch(async () => {
+      getSettings().then((s) => { setGoogle(Boolean(s.providers?.google)); setSignups(!s.disableSignup && !s.autoconfirm); }).catch(async () => {
         const answer = await fetch("/.netlify/identity/settings").catch(() => null);
         if (answer?.status === 404) setOff(true);
       });
@@ -49,6 +51,8 @@ export function AdminSignIn() {
         if (window.location.hash) window.history.replaceState(null, "", window.location.pathname);
         if (callback?.type === "invite" && callback.token) { setToken(callback.token); return setView("invite"); }
         if (callback?.type === "recovery") return setView("reset");
+        // Always choose the password after the address is confirmed, never before: see create below.
+        if (callback?.type === "confirmation") return setView("confirmed");
         if (callback) return open();
       } catch (e) {
         window.history.replaceState(null, "", window.location.pathname);
@@ -74,10 +78,22 @@ export function AdminSignIn() {
   };
   const go = (v: View) => { setError(""); setPending(false); setView(v); };
   const savePassword = async (password: string) => {
-    if (view === "reset") return void (await updateUser({ password }));
+    if (view !== "invite") return void (await updateUser({ password }));
     // Accepting an invitation does not set the session cookie that the server needs, signing in does.
     const user = await acceptInvite(token, password);
     if (user.email) await login(user.email, password);
+  };
+  /**
+   * Asks only for the address. The account starts with a random password that nobody knows, and the owner of the
+   * inbox chooses the real one after opening the link. Otherwise somebody could sign up with a foreign address and
+   * their own password, and wait for the owner to confirm it.
+   */
+  const create = async (email: string) => {
+    const unknown = Array.from(crypto.getRandomValues(new Uint8Array(32)), (n) => n.toString(16).padStart(2, "0")).join("");
+    await signup(email, unknown).catch((e) => {
+      // Never reveal which address may sign in. The server refuses all others.
+      if (![400, 401, 403, 404, 422].includes(statusOf(e) ?? 0)) throw e;
+    });
   };
   const strong = (password: string) => { if (password.length < shortest) throw Object.assign(new Error(`Use at least ${shortest} characters. A few random words work well.`), { name: "Rule" }); };
   const heading = (text: string) => <h1 ref={title} tabIndex={-1} className="text-[1.7rem] font-extrabold outline-none">{text}</h1>;
@@ -98,8 +114,15 @@ export function AdminSignIn() {
         <Input label="Email" name="email" type="email" autoComplete="username" />{button("Send the link")}
       </form><button type="button" className={`${link} mt-3`} onClick={() => go("sign-in")}>Back to sign-in</button></>
   );
-  if (view === "invite" || view === "reset") return (
-    <>{heading(view === "invite" ? "Choose your password" : "Choose a new password")}<p className="mt-2 text-body">Use at least {shortest} characters that you do not use anywhere else.</p>{problem}
+  if (view === "created") return <>{heading("Check your email")}<p className="mt-2 text-body">If this address may open the dashboard, a link from Netlify is on its way. Open it on this device, then choose your password. Look in the spam folder too.</p><button type="button" className={`${link} mt-4`} onClick={() => go("sign-in")}>Back to sign-in</button></>;
+  if (view === "create") return (
+    <>{heading("Create your account")}<p className="mt-2 text-body">Enter your email address. We send a link to confirm that it is yours, and then you choose a password.</p>{problem}
+      <form className="mt-6 grid gap-5" onSubmit={submit(async ({ email }) => { await create(email); go("created"); }, "That did not work. Try again.")}>
+        <Input label="Email" name="email" type="email" autoComplete="username" />{button("Send the link")}
+      </form><button type="button" className={`${link} mt-3`} onClick={() => go("sign-in")}>Back to sign-in</button></>
+  );
+  if (view === "invite" || view === "confirmed" || view === "reset") return (
+    <>{heading(view === "reset" ? "Choose a new password" : "Choose your password")}<p className="mt-2 text-body">Use at least {shortest} characters that you do not use anywhere else.</p>{problem}
       <form className="mt-6 grid gap-5" onSubmit={submit(async ({ password }) => { strong(password); await savePassword(password); open(); }, view === "invite" ? "This invitation was already used or has expired. Ask for a new one." : "The password was not changed. Ask for a new link.")}>
         <Input label="New password" name="password" type="password" autoComplete="new-password" />{button("Save and open the dashboard")}
       </form></>
@@ -112,7 +135,8 @@ export function AdminSignIn() {
         {button("Sign in")}
       </form>
       {google && <button type="button" className="btn btn-ghost-light mt-3 w-full" onClick={() => oauthLogin("google")}>Continue with Google</button>}
-      <button type="button" className={`${link} mt-3`} onClick={() => go("forgot")}>Forgot your password?</button></>
+      <button type="button" className={`${link} mt-3`} onClick={() => go("forgot")}>Forgot your password?</button>
+      {signups && <button type="button" className={link} onClick={() => go("create")}>First time here? Create your account</button>}</>
   );
 }
 

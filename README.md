@@ -108,8 +108,9 @@ It uses Netlify Identity to sign in and Netlify Database to store data. Both are
 **Set up once in Netlify**
 
 1. Set the variable `ADMIN_EMAILS` to the addresses that may sign in, separated by commas, then deploy.
-2. Open **Identity**, choose **Enable Identity** and set registration to **Invite only**.
-3. Under **Identity > Users**, invite each address. The email link opens a page to choose a password.
+2. Open **Identity** and choose **Enable Identity**. Leave "autoconfirm" off: the email link is what proves that an address belongs to you.
+3. Open `/admin`, choose **First time here? Create your account** and follow the link in the email. Only addresses in `ADMIN_EMAILS` are accepted.
+4. Set registration to **Invite only**. The link to create an account then disappears. Invite more people under **Identity > Users**.
 
 To remove someone, delete them under **Identity > Users** and take the address out of `ADMIN_EMAILS`.
 
