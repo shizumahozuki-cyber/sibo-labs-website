@@ -1,5 +1,5 @@
 "use client";
-import { acceptInvite, AuthError, getSettings, getUser, handleAuthCallback, login, logout, oauthLogin, refreshSession, requestPasswordRecovery, updateUser } from "@netlify/identity";
+import { acceptInvite, getSettings, getUser, handleAuthCallback, login, logout, oauthLogin, refreshSession, requestPasswordRecovery, updateUser } from "@netlify/identity";
 import { AlertCircle, LoaderCircle } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { openPage } from "@/lib/open-page";
@@ -9,10 +9,16 @@ type View = "loading" | "sign-in" | "forgot" | "sent" | "invite" | "reset" | "de
 const home = "/app/admin", shortest = 12;
 const open = () => openPage(home);
 
+/** The answer's status code. The library keeps it on the original error, not on its own. */
+function statusOf(e: unknown): number | undefined {
+  if (!(e instanceof Error)) return undefined;
+  const { status, cause } = e as Error & { status?: unknown };
+  return typeof status === "number" ? status : statusOf(cause);
+}
+
 function explain(e: unknown, fallback: string) {
-  const status = e instanceof AuthError ? e.status : undefined;
+  const status = statusOf(e);
   if (status === 429) return "Too many tries. Wait 15 minutes, then try again.";
-  if (status === 404) return "Sign-in is not switched on for this website yet.";
   if (status === undefined || status >= 500) return "The sign-in service did not answer. Check your connection and try again.";
   return fallback;
 }
@@ -23,6 +29,8 @@ export function AdminSignIn() {
   const [view, setView] = useState<View>("loading");
   const [token, setToken] = useState("");
   const [google, setGoogle] = useState(false);
+  /** Netlify Identity has not been enabled for this project yet. */
+  const [off, setOff] = useState(false);
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const started = useRef(false), title = useRef<HTMLHeadingElement>(null);
@@ -31,7 +39,10 @@ export function AdminSignIn() {
     if (started.current) return;
     started.current = true;
     (async () => {
-      getSettings().then((s) => setGoogle(Boolean(s.providers?.google))).catch(() => {});
+      getSettings().then((s) => setGoogle(Boolean(s.providers?.google))).catch(async () => {
+        const answer = await fetch("/.netlify/identity/settings").catch(() => null);
+        if (answer?.status === 404) setOff(true);
+      });
       try {
         const callback = await handleAuthCallback();
         // Take the one-time code out of the address bar and the browser history.
@@ -62,6 +73,12 @@ export function AdminSignIn() {
     catch (x) { setError(x instanceof Error && x.name === "Rule" ? x.message : explain(x, fallback)); setPending(false); }
   };
   const go = (v: View) => { setError(""); setPending(false); setView(v); };
+  const savePassword = async (password: string) => {
+    if (view === "reset") return void (await updateUser({ password }));
+    // Accepting an invitation does not set the session cookie that the server needs, signing in does.
+    const user = await acceptInvite(token, password);
+    if (user.email) await login(user.email, password);
+  };
   const strong = (password: string) => { if (password.length < shortest) throw Object.assign(new Error(`Use at least ${shortest} characters. A few random words work well.`), { name: "Rule" }); };
   const heading = (text: string) => <h1 ref={title} tabIndex={-1} className="text-[1.7rem] font-extrabold outline-none">{text}</h1>;
   const problem = <div aria-live="polite">{error && <p className="mt-5 flex gap-2 rounded-xl bg-[#fdeef0] p-3.5 text-[0.9375rem] font-semibold text-danger"><AlertCircle size={19} className="mt-0.5 shrink-0" aria-hidden />{error}</p>}</div>;
@@ -69,17 +86,21 @@ export function AdminSignIn() {
   const link = "flex min-h-11 items-center font-bold text-link underline-offset-4 hover:underline";
 
   if (view === "loading") return <p role="status" className="flex items-center gap-2 text-body"><LoaderCircle size={18} className="animate-spin" aria-hidden />Checking your session…</p>;
+  if (off) return <>{heading("Sign-in is not switched on yet")}<p className="mt-2 text-body">Open this project in Netlify, go to Identity and choose Enable Identity. Then reload this page.</p></>;
   if (view === "denied") return <>{heading("No access")}<p className="mt-2 text-body">You are signed in, but this account may not open the admin dashboard.</p><button type="button" className="btn btn-navy mt-6 w-full" onClick={async () => { await logout().catch(() => {}); openPage("/admin/login"); }}>Sign out</button></>;
   if (view === "sent") return <>{heading("Check your email")}<p className="mt-2 text-body">If that address has an account, a link to choose a new password is on its way. Look in the spam folder too.</p><button type="button" className={`${link} mt-4`} onClick={() => go("sign-in")}>Back to sign-in</button></>;
   if (view === "forgot") return (
     <>{heading("Reset your password")}<p className="mt-2 text-body">We send a link to your email address.</p>{problem}
-      <form className="mt-6 grid gap-5" onSubmit={submit(async ({ email }) => { await requestPasswordRecovery(email).catch((e) => { if (!(e instanceof AuthError && (e.status === 404 || e.status === 422 || e.status === 400))) throw e; }); go("sent"); }, "That did not work. Try again.")}>
+      <form className="mt-6 grid gap-5" onSubmit={submit(async ({ email }) => { await requestPasswordRecovery(email).catch((e) => {
+        // Never reveal whether an address has an account.
+        if (![400, 404, 422].includes(statusOf(e) ?? 0)) throw e;
+      }); go("sent"); }, "That did not work. Try again.")}>
         <Input label="Email" name="email" type="email" autoComplete="username" />{button("Send the link")}
       </form><button type="button" className={`${link} mt-3`} onClick={() => go("sign-in")}>Back to sign-in</button></>
   );
   if (view === "invite" || view === "reset") return (
     <>{heading(view === "invite" ? "Choose your password" : "Choose a new password")}<p className="mt-2 text-body">Use at least {shortest} characters that you do not use anywhere else.</p>{problem}
-      <form className="mt-6 grid gap-5" onSubmit={submit(async ({ password }) => { strong(password); if (view === "invite") await acceptInvite(token, password); else await updateUser({ password }); open(); }, view === "invite" ? "This invitation was already used or has expired. Ask for a new one." : "The password was not changed. Ask for a new link.")}>
+      <form className="mt-6 grid gap-5" onSubmit={submit(async ({ password }) => { strong(password); await savePassword(password); open(); }, view === "invite" ? "This invitation was already used or has expired. Ask for a new one." : "The password was not changed. Ask for a new link.")}>
         <Input label="New password" name="password" type="password" autoComplete="new-password" />{button("Save and open the dashboard")}
       </form></>
   );
