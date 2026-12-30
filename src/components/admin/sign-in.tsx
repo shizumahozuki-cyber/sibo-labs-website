@@ -59,7 +59,11 @@ export function AdminSignIn() {
         setError(explain(e, "This link was already used or has expired. Ask for a new one."));
         return setView("sign-in");
       }
-      if (reason === "denied") return setView("denied");
+      if (reason === "denied") {
+        // So that reloading the page tries again instead of repeating the old answer.
+        window.history.replaceState(null, "", window.location.pathname);
+        return setView("denied");
+      }
       // The session cookie lasts an hour. Renew it quietly when the browser still can, but only once.
       const user = await getUser().catch(() => null);
       if (user && reason === "expired" && !(await refreshSession().catch(() => null))) await logout().catch(() => {});

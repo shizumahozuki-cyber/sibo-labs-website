@@ -123,7 +123,7 @@ npm run dev:admin
 **How it is protected**
 
 - `src/proxy.ts` turns away visitors without a session and sets a strict content policy.
-- `requireAdmin()` in `src/lib/auth/session.ts` asks Netlify Identity to verify the session, then checks the address. Every page, query and action calls it. New ones must too.
+- `requireAdmin()` in `src/lib/auth/session.ts` asks Netlify Identity to verify the visitor's session, then checks that the address is confirmed and allowed. Every page, query and action calls it. New ones must too.
 - `netlify/functions/identity.mts` refuses sign-ups from any other address.
 
 **Change the database** by adding a file to `netlify/database/migrations`. Netlify applies it during the deploy. Never edit a file that was already deployed.
