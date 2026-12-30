@@ -32,7 +32,13 @@ const social = (name: string, hosts: string[]) => z.string().trim().max(300, "Th
   if (!ok) ctx.addIssue({ code: "custom", message: `Paste the full ${name} link, starting with https://` });
 });
 
+/** Accepts the whole tag from Google or only the code inside it. Nothing else from the tag is ever used. */
+const googleCode = z.string().trim().max(400, "Paste only the google-site-verification tag.")
+  .transform((v) => (v.includes("<") ? (/name=["']google-site-verification["']/i.test(v) ? /content=["']([^"']+)["']/i.exec(v)?.[1] ?? "?" : "?") : v))
+  .refine((v) => /^$|^[\w-]{20,100}$/.test(v), "This does not look like Google's tag. In Search Console, choose HTML tag and copy the whole line.");
+
 export const siteSchema = z.object({
+  google: googleCode,
   email, phone, address: short(300), hours: short(200),
   facebook: social("Facebook", ["facebook.com", "fb.com"]), linkedin: social("LinkedIn", ["linkedin.com"]),
   youtube: social("YouTube", ["youtube.com", "youtu.be"]), instagram: social("Instagram", ["instagram.com"]),

@@ -57,7 +57,7 @@ export default function Home() {
           <div className="wrap py-20 md:py-28">
             <div className="grid items-end gap-6 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
               <h2 data-reveal className="display-2">Technology we&apos;re building.</h2>
-              <p data-reveal className="lede text-haze">Client work shows us which problems keep coming back. These are the product ideas we are exploring in response.</p>
+              <p data-reveal className="lede text-haze">Client work shows us which problems keep coming back. In response, we are building one product and testing two more ideas.</p>
             </div>
             <ProductShowcase />
           </div>

@@ -24,6 +24,8 @@ export default async function WebsiteDetails() {
           <TextField name="linkedin" label="LinkedIn" type="url" defaultValue={d.linkedin ?? ""} placeholder="https://" />
           <TextField name="youtube" label="YouTube" type="url" defaultValue={d.youtube ?? ""} placeholder="https://" />
           <TextField name="instagram" label="Instagram" type="url" defaultValue={d.instagram ?? ""} placeholder="https://" />
+          <h2 className="col-span-full mt-4 text-lg font-extrabold">Google Search Console</h2>
+          <TextField name="google" label="Verification tag" className="sm:col-span-2" defaultValue={d.google ?? ""} maxLength={400} spellCheck={false} placeholder={'<meta name="google-site-verification" content="…" />'} hint="In Search Console, choose HTML tag, copy the whole line and paste it here. Keep it after verifying, because Google checks again." />
         </ActionForm>
       </Panel>
     </>

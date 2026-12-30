@@ -76,10 +76,10 @@ The brands are fictional: they are marked as demonstrations and kept out of sear
 
 | What | File |
 | --- | --- |
-| Contact details and social links | **Website details** in the admin dashboard |
+| Contact details, social links, Google verification | **Website details** in the admin dashboard |
 | Budgets, pricing notes | `src/data/site.ts` |
 | Services | `src/data/services.ts` |
-| Products and their status | `src/data/products.ts` |
+| Products, their status and their pages | `src/data/products.ts`. The interactive sketches are in `src/components/sections/product-sketch.tsx` |
 | Industries | `src/data/industries.ts` |
 | Mission, values, founders, partner program, commission | `src/data/company.ts` |
 | Assistant answers | `src/data/assistant.ts` |

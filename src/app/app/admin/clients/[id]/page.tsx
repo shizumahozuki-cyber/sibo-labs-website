@@ -15,10 +15,10 @@ export default async function ClientPage({ params }: PageProps<"/app/admin/clien
   const { rows: projects } = await listProjects({}, c.id);
   return (
     <>
-      <Title back={{ href: "/app/admin/clients", label: "All clients" }} action={<Badge list={clientStatuses} id={c.status} />} note={<>Client since {formatDay(c.created_at)}.{c.inquiry_id && <> <Link href={`/app/admin/inquiries/${c.inquiry_id}`} className="font-bold text-link underline underline-offset-4">See the original inquiry</Link></>}</>}>{c.name}</Title>
+      <Title back={{ href: "/app/admin/clients", label: "All clients" }} action={<Badge list={clientStatuses} id={c.status} />} note={<>Client since {formatDay(c.created_at)}.{c.inquiry_id && <> <Link prefetch={false} href={`/app/admin/inquiries/${c.inquiry_id}`} className="font-bold text-link underline underline-offset-4">See the original inquiry</Link></>}</>}>{c.name}</Title>
       <div className="grid gap-6">
         <section>
-          <div className="mb-4 flex items-center justify-between gap-4"><h2 className="text-lg font-extrabold">Projects</h2><Link href={`/app/admin/projects/new?client=${c.id}`} className="btn btn-sm btn-ghost-light bg-white">Add project</Link></div>
+          <div className="mb-4 flex items-center justify-between gap-4"><h2 className="text-lg font-extrabold">Projects</h2><Link prefetch={false} href={`/app/admin/projects/new?client=${c.id}`} className="btn btn-sm btn-ghost-light bg-white">Add project</Link></div>
           {projects.length ? <Rows>{projects.map((p) => <Row key={p.id} href={`/app/admin/projects/${p.id}`} title={p.name} badge={<Badge list={projectStages} id={p.stage} />} meta={p.due_on ? `Due ${formatDate(p.due_on)}` : "No due date"} />)}</Rows> : <Empty title="No projects yet" />}
         </section>
         <Panel title="Client details"><ClientEditor client={c} /></Panel>

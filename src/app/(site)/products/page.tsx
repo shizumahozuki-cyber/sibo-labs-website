@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { products, productStatuses } from "@/data/products";
+import { products, productStatuses, statusMeaning } from "@/data/products";
 import { pageMeta } from "@/lib/metadata";
 import { PageHero } from "@/components/hero/page-hero";
 import { FinalCta } from "@/components/sections/final-cta";
@@ -7,14 +7,7 @@ import { ProductGlyph, Screens, StatusRail } from "@/components/sections/product
 import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export const metadata = pageMeta("Products", "Software products Sibo Labs is exploring, with an honest status for each one.", "/products");
-
-const meaning: Record<(typeof productStatuses)[number], string> = {
-  Concept: "We are defining the problem and testing the idea.",
-  "In Development": "We are building it. It is not ready to use.",
-  Beta: "Selected users can try it and give feedback.",
-  Available: "Anyone can sign up or buy it.",
-};
+export const metadata = pageMeta("Products", "SiboOS, SiboFlow and SiboAI: the software products Sibo Labs is working on, with an honest status for each one.", "/products");
 
 export default function Products() {
   return (
@@ -30,7 +23,7 @@ export default function Products() {
                 <h2 className="display-2 mt-6">{p.name}</h2><p className="mt-2 font-bold text-link">{p.category}</p>
                 <p className="lede mt-5 text-body">{p.description}</p>
                 <ul className="mt-6 grid gap-2.5">{p.intent.map((t) => <li key={t} className="flex gap-3"><Check size={20} className="mt-0.5 shrink-0 text-leaf" aria-hidden />{t}</li>)}</ul>
-                <div className="mt-9">{p.website ? <a className="btn btn-navy" href={p.website}>Visit product site</a> : <ButtonLink href={`/contact?product=${p.slug}`} variant="navy" arrow>Join the {p.name} waitlist</ButtonLink>}</div>
+                <div className="mt-9 flex flex-wrap gap-3"><ButtonLink href={`/products/${p.slug}`} variant="navy" arrow>About {p.name}</ButtonLink>{p.website ? <a className="btn btn-ghost-light" href={p.website}>Visit product site</a> : <ButtonLink href={`/contact?product=${p.slug}`} variant="ghost-light">Join the waitlist<span className="sr-only"> for {p.name}</span></ButtonLink>}</div>
               </div>
               <div data-reveal="scale" data-theme="dark" className="night rounded-[2rem] p-5 text-white md:p-8"><Screens product={p} /><div className="mt-7"><StatusRail status={p.status} /></div></div>
             </div>
@@ -39,7 +32,7 @@ export default function Products() {
       </div>
       <section data-theme="light" className="bg-mist py-20 md:py-28">
         <div className="wrap"><h2 className="display-3 font-extrabold">What each status means</h2>
-          <dl className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{productStatuses.map((s) => <div key={s} className="border-t-2 border-navy pt-4"><dt className="text-lg font-bold">{s}</dt><dd className="mt-1.5 text-body">{meaning[s]}</dd></div>)}</dl></div>
+          <dl className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{productStatuses.map((s) => <div key={s} className="border-t-2 border-navy pt-4"><dt className="text-lg font-bold">{s}</dt><dd className="mt-1.5 text-body">{statusMeaning[s]}</dd></div>)}</dl></div>
       </section>
       <div className="bg-white pt-3 md:pt-5"><FinalCta title="Have a problem worth a product?" text="The best product ideas start with work that nobody should still be doing by hand. Tell us about yours." primary={{ label: "Tell us about it", href: "/contact" }} secondary={{ label: "Explore solutions", href: "/solutions" }} /></div>
     </>

@@ -30,7 +30,7 @@ export default async function InquiryPage({ params }: PageProps<"/app/admin/inqu
         <div className="grid gap-6">
           <Panel title="Status"><ActionForm action={setInquiryStatus.bind(null, i.id)} submit="Save status" small className="grid gap-4"><SelectField name="status" label="Where this stands" options={inquiryStatuses} value={i.status} /></ActionForm></Panel>
           <Panel title={partner ? "Partner" : "Client"}>
-            {linked ? <Link href={linked.href} className="btn btn-sm btn-ghost-light">{linked.label}</Link>
+            {linked ? <Link prefetch={false} href={linked.href} className="btn btn-sm btn-ghost-light">{linked.label}</Link>
               : <ActionForm action={convertInquiry.bind(null, i.id)} submit={partner ? "Make this a partner" : "Make this a client"} small className="grid gap-4"><p className="text-body">{partner ? "Creates a partner with these contact details" : "Creates a client and a first project with these details"}, and marks the inquiry as won.</p></ActionForm>}
           </Panel>
           <DeleteButton kind="inquiry" id={i.id} name="this inquiry" warning="Its notes are deleted too. A copy may remain under Forms in Netlify." then="/app/admin/inquiries" />

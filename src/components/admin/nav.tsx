@@ -14,6 +14,7 @@ const items = [
   { href: "/app/admin/website", label: "Website details", icon: Settings },
 ];
 
+/** Pages are not loaded in advance: each one asks the database, and that uses up the allowance of the Netlify plan. */
 export function AdminNav({ fresh }: { /** Number of new inquiries. */ fresh: number }) {
   const path = usePathname(), list = useRef<HTMLUListElement>(null);
   // On a phone the menu is one scrolling row: bring the current section into view.
@@ -28,7 +29,7 @@ export function AdminNav({ fresh }: { /** Number of new inquiries. */ fresh: num
           const on = href === "/app/admin" ? path === href : path.startsWith(href);
           return (
             <li key={href} className="shrink-0">
-              <Link href={href} aria-current={on ? "page" : undefined} className={cn("flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors duration-150", on ? "bg-white/12 text-white" : "text-haze hover:bg-white/7 hover:text-white")}>
+              <Link prefetch={false} href={href} aria-current={on ? "page" : undefined} className={cn("flex min-h-11 items-center gap-3 rounded-xl px-3.5 text-[0.9375rem] font-semibold whitespace-nowrap transition-colors duration-150", on ? "bg-white/12 text-white" : "text-haze hover:bg-white/7 hover:text-white")}>
                 <Icon size={18} aria-hidden className={cn(on && "text-growth")} />{label}
                 {href.endsWith("/inquiries") && fresh > 0 && <span className="ml-auto rounded-full bg-growth px-2 py-0.5 text-xs font-extrabold text-navy tabular-nums">{fresh}<span className="sr-only"> new</span></span>}
               </Link>

@@ -17,7 +17,7 @@ export function Badge({ list, id }: { list: readonly Choice[]; id: string }) {
 export function Title({ children, back, action, note }: { children: React.ReactNode; back?: { href: string; label: string }; action?: React.ReactNode; note?: React.ReactNode }) {
   return (
     <div className="mb-7">
-      {back && <Link href={back.href} className="mb-2 inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-bold text-link underline-offset-4 hover:underline"><ArrowLeft size={16} aria-hidden />{back.label}</Link>}
+      {back && <Link prefetch={false} href={back.href} className="mb-2 inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-bold text-link underline-offset-4 hover:underline"><ArrowLeft size={16} aria-hidden />{back.label}</Link>}
       <div className="flex flex-wrap items-center justify-between gap-4"><h1 className="min-w-0 text-[clamp(1.6rem,1.2rem+1.2vw,2.1rem)] font-extrabold wrap-anywhere">{children}</h1>{action}</div>
       {note && <div className="mt-2 max-w-[65ch] text-body">{note}</div>}
     </div>
@@ -39,7 +39,7 @@ export function Rows({ children }: { children: React.ReactNode }) {
 export function Row({ href, title, text, badge, meta }: { href: string; title: string; text?: React.ReactNode; badge: React.ReactNode; meta?: React.ReactNode }) {
   return (
     <li>
-      <Link href={href} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5 px-5 py-4 transition-colors duration-150 hover:bg-mist focus-visible:-outline-offset-3 md:grid-cols-[minmax(0,1fr)_8.5rem_11rem_1.25rem]">
+      <Link prefetch={false} href={href} className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1.5 px-5 py-4 transition-colors duration-150 hover:bg-mist focus-visible:-outline-offset-3 md:grid-cols-[minmax(0,1fr)_8.5rem_11rem_1.25rem]">
         <span className="min-w-0"><span className="block truncate font-bold">{title}</span>{text && <span className="block truncate text-[0.9375rem] text-body">{text}</span>}</span>
         <span>{badge}</span>
         <span className="col-span-2 text-[0.9375rem] text-body tabular-nums md:col-span-1">{meta}</span>
@@ -71,9 +71,9 @@ export function Pages({ page, total, query }: { page: number; total: number; que
   const href = (n: number) => `?${new URLSearchParams(Object.entries({ ...query, page: String(n) }).filter((e): e is [string, string] => Boolean(e[1])))}`;
   return (
     <nav aria-label="Pages" className="mt-5 flex items-center justify-between gap-4">
-      {page > 1 ? <Link href={href(page - 1)} className="btn btn-sm btn-ghost-light bg-white">Previous</Link> : <span />}
+      {page > 1 ? <Link prefetch={false} href={href(page - 1)} className="btn btn-sm btn-ghost-light bg-white">Previous</Link> : <span />}
       <span className="text-body tabular-nums">Page {page} of {last}</span>
-      {page < last ? <Link href={href(page + 1)} className="btn btn-sm btn-ghost-light bg-white">Next</Link> : <span />}
+      {page < last ? <Link prefetch={false} href={href(page + 1)} className="btn btn-sm btn-ghost-light bg-white">Next</Link> : <span />}
     </nav>
   );
 }

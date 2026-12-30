@@ -14,7 +14,7 @@ export default async function ProjectPage({ params }: PageProps<"/app/admin/proj
   const clients = await clientChoices();
   return (
     <>
-      <Title back={{ href: "/app/admin/projects", label: "All projects" }} action={<Badge list={projectStages} id={p.stage} />} note={<>For <Link href={`/app/admin/clients/${p.client_id}`} className="font-bold text-link underline underline-offset-4">{p.client_name}</Link></>}>{p.name}</Title>
+      <Title back={{ href: "/app/admin/projects", label: "All projects" }} action={<Badge list={projectStages} id={p.stage} />} note={<>For <Link prefetch={false} href={`/app/admin/clients/${p.client_id}`} className="font-bold text-link underline underline-offset-4">{p.client_name}</Link></>}>{p.name}</Title>
       <div className="grid gap-6">
         <Panel title="Project details"><ProjectEditor project={p} clients={clients} /></Panel>
         <Notes target="project" id={p.id} />

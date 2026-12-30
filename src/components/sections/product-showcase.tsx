@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 import { Blocks, Check, Sparkles, Workflow } from "lucide-react";
 import { products, productStatuses, type Product } from "@/data/products";
 import { ButtonLink } from "@/components/ui/button";
+import { ProductSketch } from "./product-sketch";
 import { cn } from "@/lib/utils";
 
 const glyphs = { flow: Workflow, os: Blocks, ai: Sparkles };
@@ -28,16 +29,14 @@ export function StatusRail({ status }: { status: Product["status"] }) {
   );
 }
 
+/** A real screenshot as soon as there is one. Until then, a sketch of the idea to try out. */
 export function Screens({ product }: { product: Product }) {
   const shot = product.screenshots[0];
+  if (!shot) return <ProductSketch key={product.slug} product={product} />;
   return (
-    <div className="relative flex min-h-64 flex-col overflow-hidden rounded-2xl border border-white/12 bg-[linear-gradient(160deg,#17385f,#0b1b33)]">
+    <div className="overflow-hidden rounded-2xl border border-white/12 bg-navy-2">
       <div aria-hidden className="flex gap-1.5 border-b border-white/10 px-4 py-3">{[0, 1, 2].map((i) => <span key={i} className="h-2.5 w-2.5 rounded-full bg-white/22" />)}</div>
-      {shot ? <Image src={shot.src} alt={shot.alt} width={1200} height={750} sizes="(width < 64rem) 90vw, 560px" className="w-full" /> : (
-        <div className="grid flex-1 place-items-center p-8 text-center">
-          <div><ProductGlyph product={product} className="mx-auto h-20 w-20" /><p className="mt-5 text-[0.9375rem] text-haze">Screenshots will appear here once there is something real to show.</p></div>
-        </div>
-      )}
+      <Image src={shot.src} alt={shot.alt} width={1200} height={750} sizes="(width < 64rem) 90vw, 560px" className="w-full" />
     </div>
   );
 }
@@ -69,8 +68,8 @@ export function ProductShowcase() {
               <ul className="mt-5 grid gap-2.5">{p.intent.map((t) => <li key={t} className="flex gap-3 text-haze"><Check size={19} className="mt-1 shrink-0 text-growth" aria-hidden />{t}</li>)}</ul>
               <div className="mt-8"><StatusRail status={p.status} /></div>
               <div className="mt-8 flex flex-wrap gap-3">
-                <ButtonLink href={`/products#${p.slug}`} small variant="ghost-dark">Learn more</ButtonLink>
-                {p.website ? <a href={p.website} className="btn btn-primary btn-sm">Visit product site</a> : <ButtonLink href={`/contact?product=${p.slug}`} small>Join the waitlist</ButtonLink>}
+                <ButtonLink href={`/products/${p.slug}`} small variant="ghost-dark">About {p.name}</ButtonLink>
+                {p.website ? <a href={p.website} className="btn btn-primary btn-sm">Visit product site</a> : <ButtonLink href={`/contact?product=${p.slug}`} small>Join the waitlist<span className="sr-only"> for {p.name}</span></ButtonLink>}
               </div>
             </div>
             <Screens product={p} />

@@ -16,7 +16,7 @@ export default async function PartnerPage({ params }: PageProps<"/app/admin/part
   const [referrals, projects] = await Promise.all([listReferrals(p.id), projectChoices()]);
   return (
     <>
-      <Title back={{ href: "/app/admin/partners", label: "All partners" }} action={<Badge list={partnerStatuses} id={p.status} />} note={<>Partner since {formatDay(p.created_at)}. {Number(p.unpaid) > 0 ? `${formatMoney(p.unpaid)} approved and not yet paid.` : "No commission waiting to be paid."}{p.inquiry_id && <> <Link href={`/app/admin/inquiries/${p.inquiry_id}`} className="font-bold text-link underline underline-offset-4">See the application</Link></>}</>}>{p.name}</Title>
+      <Title back={{ href: "/app/admin/partners", label: "All partners" }} action={<Badge list={partnerStatuses} id={p.status} />} note={<>Partner since {formatDay(p.created_at)}. {Number(p.unpaid) > 0 ? `${formatMoney(p.unpaid)} approved and not yet paid.` : "No commission waiting to be paid."}{p.inquiry_id && <> <Link prefetch={false} href={`/app/admin/inquiries/${p.inquiry_id}`} className="font-bold text-link underline underline-offset-4">See the application</Link></>}</>}>{p.name}</Title>
       <div className="grid gap-6">
         <Panel title="Referrals and commission">
           {referrals.length > 0 && (

@@ -9,7 +9,7 @@ export type NavItem = { label: string; href: string; /** homepage section that l
 export const mainNav: NavItem[] = [
   { label: "Home", href: "/", section: "top" },
   { label: "Solutions", href: "/solutions", section: "solutions", children: services.map((s) => ({ label: s.name, href: `/solutions/${s.slug}`, note: s.line, object: s.object })) },
-  { label: "Products", href: "/products", section: "products", children: products.map((p) => ({ label: p.name, href: `/products#${p.slug}`, note: `${p.category} · ${p.status}` })) },
+  { label: "Products", href: "/products", section: "products", children: products.map((p) => ({ label: p.name, href: `/products/${p.slug}`, note: `${p.category} · ${p.status}` })) },
   { label: "Showcases", href: "/showcases/", section: "showcases", children: showcases.map((s) => ({ label: s.name, href: `/showcases/${s.slug}/`, note: `${s.style} · Demo website` })) },
   { label: "Industries", href: "/industries", section: "industries", children: industries.map((i) => ({ label: i.name, href: `/industries/${i.slug}`, note: i.line, object: i.object })) },
   {

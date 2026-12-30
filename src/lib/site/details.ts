@@ -5,10 +5,10 @@ import { db, errorCode, hasDatabase } from "@/lib/db";
 
 export const socialIds = ["facebook", "linkedin", "youtube", "instagram"] as const;
 export type SocialId = (typeof socialIds)[number];
-export type SiteDetails = Record<"email" | "phone" | "address" | "hours" | SocialId, string | null>;
+export type SiteDetails = Record<"email" | "phone" | "address" | "hours" | "google" | SocialId, string | null>;
 
-/** Values from src/data/site.ts, used until something is saved in the dashboard. */
-const defaults = { ...site.contact, ...Object.fromEntries(site.social.map((s) => [s.id, s.href])) } as SiteDetails;
+/** `google` is the public code that proves to Google Search Console who owns the website. Values from src/data/site.ts, used until something is saved in the dashboard. */
+const defaults = { ...site.contact, google: null, ...Object.fromEntries(site.social.map((s) => [s.id, s.href])) } as SiteDetails;
 
 async function read(): Promise<SiteDetails> {
   if (!hasDatabase()) return defaults;

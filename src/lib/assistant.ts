@@ -6,7 +6,7 @@ export type AssistantReply = { text: string; links: { label: string; href: strin
 export function guidedReply(input: string): AssistantReply {
   const exact = assistant.topics.find((t) => t.question === input);
   const words = new Set(input.toLowerCase().match(/[a-z]+/g) ?? []);
-  const scored = assistant.topics.map((t) => ({ t, n: t.keywords.filter((k) => (k.includes(" ") ? input.toLowerCase().includes(k) : words.has(k))).length })).sort((a, b) => b.n - a.n);
+  const scored = assistant.topics.map((t) => ({ t, n: t.keywords.filter((k) => (k.includes(" ") ? input.toLowerCase().includes(k) : words.has(k))).length + (t.names?.some((k) => words.has(k)) ? 5 : 0) })).sort((a, b) => b.n - a.n);
   const hit = exact ?? (scored[0].n > 0 ? scored[0].t : null);
   if (!hit) return { text: assistant.fallback, links: [{ label: "Contact the team", href: "/contact" }], source: "fallback" };
   return { text: hit.answer, links: hit.links, source: "approved" };
