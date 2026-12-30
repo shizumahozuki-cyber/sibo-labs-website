@@ -1,6 +1,8 @@
 import "server-only";
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { hasDatabase } from "@/lib/db";
+import { database } from "./database";
 import { netlifyForms } from "./netlify-forms";
 import type { InquiryAdapter } from "./types";
 
@@ -37,11 +39,25 @@ const development: InquiryAdapter = {
 
 const notConfigured: InquiryAdapter = { name: "none", async deliver() { return { status: "not_configured" }; } };
 
-/** Add a CRM by writing another InquiryAdapter and returning it here. */
+/**
+ * Sends to several places at once. One success is enough to tell the visitor "received", because the
+ * details are then safely stored. Every place that failed has already written a line to the server log.
+ */
+const all = (adapters: InquiryAdapter[]): InquiryAdapter => ({
+  name: adapters.map((a) => a.name).join(" + "),
+  async deliver(inquiry) {
+    const results = await Promise.all(adapters.map((a) => a.deliver(inquiry)));
+    return results.find((r) => r.status === "delivered") ?? results[0];
+  },
+});
+
+/** Add a CRM by writing another InquiryAdapter and adding it here. */
 export function getInquiryAdapter(): InquiryAdapter {
-  if (process.env.INQUIRY_WEBHOOK_URL) return webhook(process.env.INQUIRY_WEBHOOK_URL);
-  if (process.env.NODE_ENV === "development") return development;
-  // Netlify sets both of these on the running server.
-  if (process.env.SITE_ID && process.env.URL) return netlifyForms(process.env.URL);
-  return notConfigured;
+  const adapters: InquiryAdapter[] = [];
+  if (hasDatabase()) adapters.push(database);
+  if (process.env.INQUIRY_WEBHOOK_URL) adapters.push(webhook(process.env.INQUIRY_WEBHOOK_URL));
+  // Netlify sets both of these on the running server. Its forms send the email notifications.
+  else if (process.env.SITE_ID && process.env.URL) adapters.push(netlifyForms(process.env.URL));
+  if (adapters.length) return adapters.length > 1 ? all(adapters) : adapters[0];
+  return process.env.NODE_ENV === "development" ? development : notConfigured;
 }

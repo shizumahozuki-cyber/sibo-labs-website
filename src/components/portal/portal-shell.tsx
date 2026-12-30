@@ -17,7 +17,7 @@ async function Guard({ id }: { id: PortalId }) {
   if (!portalPreview && session?.role !== id) redirect(`/login?type=${id === "partner" ? "partner" : "client"}`);
   const p = portals[id];
   return (
-    <div data-theme="light" className="grid min-h-dvh bg-mist lg:grid-cols-[17rem_1fr]">
+    <main data-theme="light" className="grid min-h-dvh bg-mist lg:grid-cols-[17rem_1fr]">
       <aside data-theme="dark" className="bg-navy p-6 text-white">
         <Link href="/" aria-label="Sibo Labs, home"><Logo /></Link>
         <ul className="mt-8 grid gap-1">{p.modules.map((m) => <li key={m} className="rounded-xl px-3 py-2.5 text-[0.9375rem] text-haze">{m}</li>)}</ul>
@@ -27,6 +27,6 @@ async function Guard({ id }: { id: PortalId }) {
         <h1 className="display-3 mt-10">{p.name}</h1>
         <p className="mt-3 max-w-[60ch] text-body">Planned modules are listed in the sidebar. Connect authentication, permissions and a database before building them.</p>
       </div>
-    </div>
+    </main>
   );
 }

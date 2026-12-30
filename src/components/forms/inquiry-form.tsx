@@ -6,7 +6,7 @@ import { AlertCircle, ArrowRight, Copy, LoaderCircle } from "lucide-react";
 import { partners } from "@/data/company";
 import { industries } from "@/data/industries";
 import { products } from "@/data/products";
-import { budgets, contactMethods, serviceChoices, site } from "@/data/site";
+import { budgets, contactMethods, serviceChoices } from "@/data/site";
 import { submitInquiry, type InquiryState } from "@/lib/inquiries/actions";
 import { validate, type FieldErrors, type InquiryKind } from "@/lib/validation";
 import { cn } from "@/lib/utils";
@@ -16,19 +16,19 @@ const industryOptions: Option[] = [...industries.map((i) => ({ id: i.slug, label
 const roleOptions: Option[] = [...partners.roles.map((r) => ({ id: r.id, label: r.name })), { id: "unsure", label: "Not sure yet" }];
 const idle: InquiryState = { status: "idle", errors: {}, values: {} };
 
-export function InquiryForm({ kind = "project" }: { kind?: InquiryKind }) {
+export function InquiryForm({ kind = "project", contactEmail = null }: { kind?: InquiryKind; /** Shown when sending fails. */ contactEmail?: string | null }) {
   // The fallback is the same form without preselected values, so it works before hydration too.
-  return <Suspense fallback={<Form kind={kind} preset={{}} />}><WithParams kind={kind} /></Suspense>;
+  return <Suspense fallback={<Form kind={kind} contactEmail={contactEmail} preset={{}} />}><WithParams kind={kind} contactEmail={contactEmail} /></Suspense>;
 }
 
-function WithParams({ kind }: { kind: InquiryKind }) {
+function WithParams({ kind, contactEmail }: { kind: InquiryKind; contactEmail: string | null }) {
   const q = useSearchParams();
   const pick = (k: string, list: readonly Option[]) => { const v = q.get(k); return list.some((o) => o.id === v) ? v! : ""; };
   const product = products.find((p) => p.slug === q.get("product"));
-  return <Form kind={kind} preset={{ service: product ? "other" : pick("service", serviceChoices), industry: pick("industry", industryOptions), role: pick("role", roleOptions), product: product?.slug ?? "", description: product ? `I'd like to join the ${product.name} waitlist. ` : "" }} />;
+  return <Form kind={kind} contactEmail={contactEmail} preset={{ service: product ? "other" : pick("service", serviceChoices), industry: pick("industry", industryOptions), role: pick("role", roleOptions), product: product?.slug ?? "", description: product ? `I'd like to join the ${product.name} waitlist. ` : "" }} />;
 }
 
-function Form({ kind, preset }: { kind: InquiryKind; preset: Record<string, string> }) {
+function Form({ kind, preset, contactEmail }: { kind: InquiryKind; contactEmail: string | null; preset: Record<string, string> }) {
   const [state, action, pending] = useActionState(submitInquiry.bind(null, kind), idle);
   const [local, setLocal] = useState<FieldErrors | null>(null);
   const [touched, setTouched] = useState<FieldErrors>({});
@@ -85,7 +85,7 @@ function Form({ kind, preset }: { kind: InquiryKind; preset: Record<string, stri
       {problem && (
         <div ref={panel} tabIndex={-1} role="alert" className="mb-8 rounded-2xl bg-[#fdeef0] p-5 outline-none">
           <p className="flex gap-3 font-bold text-danger"><AlertCircle className="shrink-0" aria-hidden />{state.status === "blocked" ? "This submission was held back by our spam check." : "Your details were not sent."}</p>
-          <p className="mt-2 text-[0.9375rem]">{state.status === "blocked" ? "Wait a moment, then send it again. Everything you typed is still here." : state.status === "not_configured" ? "Online inquiries are not connected on this site yet. Copy your message so you do not lose it." : "Something went wrong on our side. Try again, or copy your message so you do not lose it."}{site.contact.email && <> You can also email <a className="font-bold underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</>}</p>
+          <p className="mt-2 text-[0.9375rem]">{state.status === "blocked" ? "Wait a moment, then send it again. Everything you typed is still here." : state.status === "not_configured" ? "Online inquiries are not connected on this site yet. Copy your message so you do not lose it." : "Something went wrong on our side. Try again, or copy your message so you do not lose it."}{contactEmail && <> You can also email <a className="font-bold underline" href={`mailto:${contactEmail}`}>{contactEmail}</a>.</>}</p>
           {state.status !== "blocked" && <button type="button" onClick={copy} className="btn btn-ghost-light btn-sm mt-4"><Copy size={16} aria-hidden />Copy my message</button>}
         </div>
       )}

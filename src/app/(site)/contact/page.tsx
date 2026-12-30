@@ -1,4 +1,4 @@
-import { site } from "@/data/site";
+import { getSiteDetails } from "@/lib/site/details";
 import { pageMeta } from "@/lib/metadata";
 import { InquiryForm } from "@/components/forms/inquiry-form";
 import { Words } from "@/components/animations/words";
@@ -7,8 +7,8 @@ import { Pending } from "@/components/ui/pending";
 export const metadata = pageMeta("Contact", "Tell Sibo Labs about your project. Share the problem, the timing and a rough budget.", "/contact");
 const next = ["We read your inquiry and check whether we can help.", "We set up a discovery call to understand the details.", "You receive a scope, a price and a plan to decide on."];
 
-export default function Contact() {
-  const { email, phone, address, hours } = site.contact;
+export default async function Contact() {
+  const { email, phone, address, hours } = await getSiteDetails();
   return (
     <section className="relative isolate bg-mist pb-24 md:pb-32">
       <div data-theme="dark" className="night absolute inset-x-0 top-0 -z-10 h-[34rem] rounded-b-[2rem] md:rounded-b-[3rem] lg:h-[31rem]" />
@@ -17,7 +17,7 @@ export default function Contact() {
             <h1 className="text-[clamp(2.4rem,1.2rem+3.6vw,4rem)] leading-[1.03] font-extrabold tracking-[-0.04em]"><Words text="Let's build something useful." /></h1>
             <p className="rise lede mt-6 max-w-[42ch] text-[#d5e1f2]">Tell us what is slowing you down or what you want to create. Plain language is perfect.</p>
           </div>
-        <div className="relative lg:col-start-2 lg:row-span-2 lg:row-start-1"><InquiryForm /></div>
+        <div className="relative lg:col-start-2 lg:row-span-2 lg:row-start-1"><InquiryForm contactEmail={email} /></div>
         <Aside />
       </div>
     </section>

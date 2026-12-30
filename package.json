@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:admin": "node tools/dev-admin.mjs",
     "build": "node tools/showcases.mjs && next build",
     "build:site": "next build",
     "build:showcases": "node tools/showcases.mjs",
@@ -23,6 +24,7 @@
   },
   "devDependencies": {
     "@netlify/database-dev": "^1.0.2",
+    "@netlify/functions": "^7.1.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

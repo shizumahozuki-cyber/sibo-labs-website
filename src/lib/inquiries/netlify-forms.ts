@@ -1,25 +1,16 @@
 import "server-only";
-import { partners } from "@/data/company";
-import { industries } from "@/data/industries";
-import { products } from "@/data/products";
-import { budgets, contactMethods, serviceChoices } from "@/data/site";
+import { readableChoices } from "./labels";
 import type { Inquiry, InquiryAdapter } from "./types";
 
-const label = (list: readonly { id: string; label: string }[], id: string) => list.find((x) => x.id === id)?.label ?? id;
-
 /** Readable values, because this is what arrives in the notification email. Names must match public/__forms.html. */
-function toForm({ id, kind, source, fields: f }: Inquiry) {
+function toForm(inquiry: Inquiry) {
+  const { id, kind, fields: f } = inquiry;
   const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
-  const shared = { name: f.name, business: f.business || "Not given", email: f.email, phone: f.phone || "Not given" };
-  if (kind === "partner") return {
-    "form-name": "partner-application", subject: oneLine(`New partner application: ${f.name}`), ...shared,
-    role: partners.roles.find((r) => r.id === f.role)?.name ?? "Not sure yet", message: f.description, reference: id,
-  };
   return {
-    "form-name": "project-inquiry", subject: oneLine(`New project inquiry: ${f.business}`), ...shared,
-    industry: industries.find((i) => i.slug === f.industry)?.name ?? "Other", service: label(serviceChoices, f.service),
-    product: products.find((p) => p.slug === source.product)?.name ?? "None", budget: label(budgets, f.budget),
-    "contact-method": label(contactMethods, f.method), message: f.description, reference: id,
+    "form-name": kind === "partner" ? "partner-application" : "project-inquiry",
+    subject: oneLine(kind === "partner" ? `New partner application: ${f.name}` : `New project inquiry: ${f.business}`),
+    name: f.name, business: f.business || "Not given", email: f.email, phone: f.phone || "Not given",
+    ...readableChoices(inquiry), message: f.description, reference: id,
   };
 }
 

@@ -4,6 +4,7 @@ import { partners } from "@/data/company";
 import { pageMeta } from "@/lib/metadata";
 import { PageHero } from "@/components/hero/page-hero";
 import { PartnerNetwork } from "@/components/sections/partner-network";
+import { getSiteDetails } from "@/lib/site/details";
 import { InquiryForm } from "@/components/forms/inquiry-form";
 import { Tilt } from "@/components/animations/tilt";
 import { PauseOffscreen } from "@/components/animations/pause-offscreen";
@@ -13,7 +14,8 @@ import { Pending } from "@/components/ui/pending";
 export const metadata = pageMeta("Partner Network", "Introduce businesses to technology they need and work with Sibo Labs on real customer projects.", "/partners");
 const icons = { referral: UserRound, sales: Handshake, solution: Network, industry: Lightbulb } as Record<string, typeof Network>;
 
-export default function Partners() {
+export default async function Partners() {
+  const { email } = await getSiteDetails();
   return (
     <>
       <PageHero title="Grow with Sibo Labs." text="Build opportunities, connect businesses with technology and grow alongside a network of ambitious partners."
@@ -59,7 +61,7 @@ export default function Partners() {
         <div className="wrap grid gap-14 lg:grid-cols-[1fr_1.35fr] lg:gap-20">
           <div><h2 data-reveal className="display-2">Apply to join</h2><p className="lede mt-5 text-body">Tell us about yourself. There is no fee.</p>
             <ol className="mt-9 grid gap-6">{partners.steps.map((s, k) => <li key={s} className="flex gap-4"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-navy text-sm font-extrabold text-growth">{k + 1}</span><span className="pt-1 font-semibold">{s}</span></li>)}</ol></div>
-          <div className="-mx-2 rounded-[2rem] bg-mist p-2 md:p-4"><InquiryForm kind="partner" /></div>
+          <div className="-mx-2 rounded-[2rem] bg-mist p-2 md:p-4"><InquiryForm kind="partner" contactEmail={email} /></div>
         </div>
       </section>
     </>

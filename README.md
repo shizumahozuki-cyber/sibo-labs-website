@@ -41,17 +41,18 @@ Set the variables before building. `NEXT_PUBLIC_*` values are fixed at build tim
 | `NEXT_PUBLIC_SITE_URL` | Yes | Canonical links, sitemap, social previews |
 | `INQUIRY_WEBHOOK_URL` | Optional on Netlify, otherwise needed to receive inquiries | Both forms post JSON here instead of Netlify Forms |
 | `INQUIRY_WEBHOOK_SECRET` | Optional | Sent as a bearer token |
+| `ADMIN_EMAILS` | For the admin dashboard | Who may sign in, separated by commas |
 | `ASSISTANT_API_URL`, `ASSISTANT_API_KEY`, `NEXT_PUBLIC_ASSISTANT_LIVE` | Optional | See `docs/assistant-api.md` |
 
 ### Inquiries on Netlify
 
-Both forms are saved in the Netlify project under **Forms**, with no key to manage.
+Every inquiry is saved twice: in the database for the admin dashboard, and under **Forms** in the Netlify project, which sends the email notification. The visitor sees "received" when at least one of them worked.
 
 1. Turn on form detection under **Forms**, then deploy.
 2. Under **Forms > Submission notifications**, add an email notification for any form. Without it, inquiries are saved but nobody is emailed.
 
 Netlify filters spam, so check **Spam submissions** if something seems missing.
-To add or rename a field, change `public/__forms.html` and `src/lib/inquiries/netlify-forms.ts` together.
+To add or rename a field, change `public/__forms.html`, `src/lib/inquiries/netlify-forms.ts` and `src/lib/inquiries/database.ts` together.
 
 ### Inquiries elsewhere
 
@@ -75,7 +76,8 @@ The brands are fictional: they are marked as demonstrations and kept out of sear
 
 | What | File |
 | --- | --- |
-| Contact details, social links, budgets, pricing notes | `src/data/site.ts` |
+| Contact details and social links | **Website details** in the admin dashboard |
+| Budgets, pricing notes | `src/data/site.ts` |
 | Services | `src/data/services.ts` |
 | Products and their status | `src/data/products.ts` |
 | Industries | `src/data/industries.ts` |
@@ -98,8 +100,32 @@ Text in a dashed outline on the site is a placeholder. It disappears once you fi
 `next.config.ts` sets the browser protections for every page, and `netlify.toml` repeats them for `/showcases/*`.
 The content security policy only allows files from this domain. Before adding analytics, an embedded map, a video or a chat widget, add its host in both places, or the browser will block it.
 
-## Client, partner and admin area
+## Admin dashboard
 
-`/app/client`, `/app/partner` and `/app/admin` are empty shells. `src/lib/auth/session.ts` returns no session, so all three redirect to `/login`.
-Before opening them: connect an authentication provider in that file, set the cookie name in `src/lib/auth/config.ts`, check permissions on every server action and query, and add a database.
-To look at the shells locally, set `PORTAL_PREVIEW=1`. It has no effect in production.
+`/admin` opens the private dashboard: inquiries, clients, projects, partners with commission, and the public contact details.
+It uses Netlify Identity to sign in and Netlify Database to store data. Both are part of the Netlify project.
+
+**Set up once in Netlify**
+
+1. Set the variable `ADMIN_EMAILS` to the addresses that may sign in, separated by commas, then deploy.
+2. Open **Identity**, choose **Enable Identity** and set registration to **Invite only**.
+3. Under **Identity > Users**, invite each address. The email link opens a page to choose a password.
+
+To remove someone, delete them under **Identity > Users** and take the address out of `ADMIN_EMAILS`.
+
+**Try it locally**, without signing in and on an empty private database:
+
+```bash
+npm run dev:admin
+```
+
+**How it is protected**
+
+- `src/proxy.ts` turns away visitors without a session and sets a strict content policy.
+- `requireAdmin()` in `src/lib/auth/session.ts` asks Netlify Identity to verify the session, then checks the address. Every page, query and action calls it. New ones must too.
+- `netlify/functions/identity.mts` refuses sign-ups from any other address.
+
+**Change the database** by adding a file to `netlify/database/migrations`. Netlify applies it during the deploy. Never edit a file that was already deployed.
+
+`/app/client` and `/app/partner` are still empty shells that nobody can open.
+

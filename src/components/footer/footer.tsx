@@ -2,6 +2,7 @@ import Link from "next/link";
 import { SiteLink } from "@/components/ui/site-link";
 import { footerNav, legalNav } from "@/data/navigation";
 import { site } from "@/data/site";
+import { getSiteDetails } from "@/lib/site/details";
 import { emblemPaths, Logo } from "@/components/ui/logo";
 import { Pending } from "@/components/ui/pending";
 
@@ -12,9 +13,10 @@ const icons: Record<string, string> = {
   instagram: "M12 7.200a4.800 4.800 0 1 0 0 9.600 4.800 4.800 0 0 0 0-9.600Zm0 7.900a3.100 3.100 0 1 1 0-6.200 3.100 3.100 0 0 1 0 6.200ZM17 5.900a1.100 1.100 0 1 0 0 2.200 1.100 1.100 0 0 0 0-2.200ZM16.500 2h-9A5.500 5.500 0 0 0 2 7.500v9A5.500 5.500 0 0 0 7.500 22h9a5.500 5.500 0 0 0 5.500-5.500v-9A5.500 5.500 0 0 0 16.500 2Zm3.700 14.500a3.700 3.700 0 0 1-3.700 3.700h-9a3.700 3.700 0 0 1-3.700-3.700v-9a3.700 3.700 0 0 1 3.700-3.700h9a3.700 3.700 0 0 1 3.700 3.700v9Z",
 };
 
-export function Footer() {
-  const social = site.social.filter((s) => s.href);
-  const { email, phone, address } = site.contact;
+export async function Footer() {
+  const details = await getSiteDetails();
+  const social = site.social.map((s) => ({ ...s, href: details[s.id] })).filter((s) => s.href);
+  const { email, phone, address } = details;
   return (
     <footer data-theme="dark" className="relative isolate overflow-hidden bg-navy text-white">
       <svg aria-hidden viewBox="40 40 680 725" className="absolute -right-40 -bottom-72 -z-10 w-[46rem] opacity-[0.16]"><path d={emblemPaths.leaf} fill="#79e65a" /><path d={emblemPaths.wave} fill="#2878e5" /></svg>

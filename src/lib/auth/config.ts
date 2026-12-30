@@ -1,5 +1,8 @@
-/**
- * Name of the session cookie set by your authentication provider.
- * While this is null, nobody can be signed in and src/proxy.ts sends every /app request to /login.
- */
-export const sessionCookie: string | null = null;
+/** Session cookie set by Netlify Identity after signing in. */
+export const sessionCookie = "nf_jwt";
+
+/** Addresses that may open the admin dashboard, from ADMIN_EMAILS (comma separated). Nobody, when it is not set. */
+export function isAdminEmail(email: string | undefined) {
+  const allowed = (process.env.ADMIN_EMAILS ?? "").split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
+  return Boolean(email) && allowed.includes(email!.trim().toLowerCase());
+}

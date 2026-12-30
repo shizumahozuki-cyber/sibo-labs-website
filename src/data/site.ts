@@ -15,6 +15,7 @@ export const site = {
     "We build AI, software and automation for businesses in the Philippines and beyond.",
   locale: "en_PH",
 
+  /** Starting values. What is saved in the admin dashboard under "Website details" replaces them. */
   contact: {
     email: null as string | null,
     phone: null as string | null,
